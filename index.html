@@ -127,651 +127,1262 @@ video{width:100%;border-radius:10px;background:#000;max-height:320px}
 </head>
 <body>
 <div id="app"><p id="boot" style="padding:24px;font-weight:700;color:#3b37e8">…</p></div>
-<script>document.getElementById('boot').textContent = (navigator.language || 'fr').slice(0, 2) === 'en' ? 'My Football Card · loading…' : 'Ma Carte Foot · chargement…';</script>
-<script>
-{
-/* ---------- Textes FR / EN ---------- */
-const TX = {
-fr: {
-  brand: 'Ma Carte Foot', tabs: ['Ma carte', 'Tests', 'Cercle', 'Mes buts', 'Jouer'], tabParent: 'Parents',
-  welcome: 'Crée ta carte de joueur', welcomeSub: 'Ton nom, ton club, ton poste : ta carte, c’est toi. Elle monte quand tu progresses en vrai.',
-  first: 'Ton prénom', nick: 'Ton pseudo (sur la carte)', club: 'Ton club', pos: 'Ton poste', foot: 'Ton pied fort', num: 'Ton numéro', cat: 'Ta catégorie',
-  posL: { G: 'Gardien', DEF: 'Défenseur', MIL: 'Milieu', ATT: 'Attaquant' }, footL: { D: 'Droit', G: 'Gauche' },
-  create: 'Créer ma carte', save: 'Enregistrer', edit: 'Modifier ma carte', needFirst: 'Écris ton prénom.', needClub: 'Écris ton club (ou « Sans club »).',
-  preview: 'Aperçu', noClub: 'Sans club',
-  statN: { VIT: 'Vitesse', TIR: 'Tir', AGI: 'Agilité', TEC: 'Technique', PAS: 'Passes', END: 'Endurance' },
-  statC: { VIT: 'VIT', TIR: 'TIR', AGI: 'AGI', TEC: 'TEC', PAS: 'PAS', END: 'END' },
-  goals: 'buts', ovr: 'NOTE',
-  howUp: 'Comment ta carte monte', howUpT: [
-    ['Tests', 'De vraies mesures (sprint, jongles, tirs…). Un pote valide, et ta stat monte.'],
-    ['Mes buts', 'Tu ajoutes la vidéo de ton but, ton cercle la voit.'],
-    ['Jouer', 'Un mini-jeu pour s’amuser : le coup franc. Tes vraies stats TIR et TEC changent ta frappe.']],
-  go: 'Y aller',
-  testsT: 'Tests', testsSub: 'Fais le test, l’appli chronomètre ou compte, un pote valide : ta carte monte.',
-  rec: 'Record', none: 'aucun', start: 'Démarrer', begin: 'Commencer', stop: 'Stop', plus: '+1 jongle', minus: '−1', fell: 'Le ballon est tombé',
-  yes: 'Réussi', no: 'Raté', stopB: 'J’arrête', level: 'Palier', chronoOn: 'Chrono lancé : ton pote appuie sur Stop à l’arrivée.',
-  try: 'Essai', of: 'sur', witness: 'Le pote qui valide', witnessPh: 'Son prénom', validate: 'Valider et monter ma carte', keep: 'Garder en essai', again: 'Recommencer',
-  needWitness: 'Écris le prénom du pote qui a vu le test.', tooFast: 'Temps pas crédible : le chrono a sûrement été arrêté trop tôt. Recommence.',
-  newStat: 'Ta stat', better: 'Nouveau record !', notBetter: 'Pas mieux que ton record, ta stat ne bouge pas.',
-  TESTS: {
-    VIT: ['Sprint 20 m', 'Chrono tenu par un pote', 'Deux plots à 20 m. Ton pote lance le chrono à ton départ et l’arrête quand tu passes le 2e plot.'],
-    TIR: ['Tirs cadrés', 'Compté par un pote', 'Place-toi à 16 m du but. 10 tirs. Ton pote note chaque tir cadré.'],
-    AGI: ['Navette 5-10-5', 'Chrono tenu par un pote', 'Trois plots à 5 m. Ton pote lance le chrono au départ et l’arrête quand tu reviens au milieu.'],
-    TEC: ['Jongles', 'Compté par un pote', 'Ton pote appuie sur +1 à chaque jongle. Fini quand le ballon touche le sol.'],
-    PAS: ['Passes dans la cible', 'Compté par un pote', 'Deux plots écartés d’1 m, à 15 m. 10 passes. Ton pote note celles qui passent entre les plots.'],
-    END: ['Course navette (bips)', 'Bips joués par l’appli', 'Deux lignes à 20 m. Les paliers vont de plus en plus vite. Arrête quand tu ne suis plus.']},
-  circleT: 'Cercle', circleSub: 'Un cercle, c’est ton groupe de potes, comme un groupe WhatsApp pour le foot : vous discutez, vous choisissez le stade et l’heure du match, vous faites les équipes et la tactique.',
-  newCircle: 'Créer un cercle', cName: 'Le nom de ton groupe', cNameHelp: 'Invente un nom pour ton groupe de potes.', cNamePh: 'Les Lions du quartier', cFriends: 'Les prénoms de tes potes', cFriendsHelp: 'Les copains avec qui tu joues. Mets une virgule entre chaque prénom.', cFriendsPh: 'Yanis, Sami, Adam',
-  needCName: 'Donne un nom au cercle.', needFriend: 'Ajoute au moins un pote.', members: 'membres', invite: 'Inviter', invitePh: 'Prénom du pote',
-  sChat: 'Discussion', sMatch: 'Match', sTactic: 'Tactique', sGoals: 'Buts',
-  salons: { gen: '# général', match: '# match' }, write: 'Écris dans', sendB: 'Envoyer', quick: ['Bien joué !', 'Je suis dispo', 'On joue quand ?'],
-  noMsg: 'Pas encore de message. Lance la discussion !', privacy: 'Pas de messages privés. Les parents peuvent lire la discussion.',
-  propT: 'Où et quand ? C’est vous qui choisissez', propose: '+ Proposer un stade et une heure', pitch: 'Le stade', when: 'Le jour et l’heure', proposeB: 'Proposer et voter pour',
-  needPitch: 'Choisis un stade.', needWhen: 'Choisis un jour et une heure à venir.', already: 'Cette proposition existe déjà : vote pour elle.',
-  by: 'Proposé par', you: 'toi', vote: 'vote', votes: 'votes', leading: 'En tête', noProp: 'Aucune proposition. Propose le premier stade et l’heure !',
-  propNote: 'La proposition la plus votée gagne. Celui qui l’a proposée réserve le créneau gratuit d’1 h.',
-  teamsT: 'Choisis ton camp', bleus: 'Bleus', blancs: 'Blancs', join: 'Rejoindre', leave: 'Quitter', full: 'Complet', free: 'Place libre', addFriend: 'Placer un pote',
-  tacT: 'Tactique des', tacPick: 'Choisis un schéma, puis glisse les joueurs', tacSave: 'Enregistrer la tactique', tacSaved: 'Tactique enregistrée', tacJoin: 'Choisis d’abord ton camp dans l’onglet Match.', attack: 'Attaque',
-  FORM: { losange: 'Losange 1-2-1', carre: 'Carré 2-2', pyramide: 'Pyramide 2-1-1', attaque: 'Attaque 1-1-2' },
-  goalsT: 'Mes buts', goalsSub: 'Ajoute la vidéo de ton but. Ton cercle la voit dans ses buts.', addGoal: 'Ajouter mon but', video: 'La vidéo de ton but',
-  pickVideo: 'Choisir une vidéo', videoHelp: 'MP4, MOV ou WebM, 50 Mo maximum', vs: 'Le match', vsPh: 'vs FC Les Pins', minute: 'La minute', tech: 'Comment ?', assist: 'La passe dé',
-  noAssist: 'Personne', shareIn: 'Partager dans le cercle', publish: 'Ajouter mon but', needVideo: 'Choisis la vidéo de ton but.', tooBig: 'La vidéo fait plus de 50 Mo.',
-  TECH: { pd: 'Pied droit', pg: 'Pied gauche', tete: 'De la tête', cf: 'Coup franc' }, min: 'e min', noGoal: 'Pas encore de but. Le premier arrive !',
-  videoGone: 'Vidéo pas gardée sur cet appareil', del: 'Supprimer', goalAdded: 'But ajouté ! Ton cercle le voit.', noCircleGoal: 'Pas de but dans ce cercle pour l’instant.',
-  playT: 'Jouer', playSub: 'Le coup franc : tes vraies stats TIR et TEC jouent. Glisse le doigt depuis le ballon.', best: 'Ton meilleur score', pts: 'points',
-  saved: 'Enregistré', reset: 'Tout effacer et recommencer', resetQ: 'Tout effacer ? Ta carte, tes cercles et tes buts disparaissent.', resetYes: 'Oui, tout effacer', cancel: 'Annuler',
-  demo: 'Démo : tout reste dans ce navigateur.', friendSays: ['Grave !', 'Je suis chaud 🔥', 'Ok pour moi', 'On se capte au stade', 'Trop fort !'],
-  matchMsg: (p, w) => `Je propose ${p}, ${w}.`, statusUp: (k, a, b) => `${k} : ${a} → ${b}`,
-},
-en: {
-  brand: 'My Football Card', tabs: ['My card', 'Tests', 'Circle', 'My goals', 'Play'], tabParent: 'Parents',
-  welcome: 'Create your player card', welcomeSub: 'Your name, your club, your position: your card is you. It goes up when you really improve.',
-  first: 'Your first name', nick: 'Your nickname (on the card)', club: 'Your club', pos: 'Your position', foot: 'Your strong foot', num: 'Your number', cat: 'Your age group',
-  posL: { G: 'Goalkeeper', DEF: 'Defender', MIL: 'Midfielder', ATT: 'Striker' }, footL: { D: 'Right', G: 'Left' },
-  create: 'Create my card', save: 'Save', edit: 'Edit my card', needFirst: 'Write your first name.', needClub: 'Write your club (or “No club”).',
-  preview: 'Preview', noClub: 'No club',
-  statN: { VIT: 'Pace', TIR: 'Shooting', AGI: 'Agility', TEC: 'Technique', PAS: 'Passing', END: 'Stamina' },
-  statC: { VIT: 'PAC', TIR: 'SHO', AGI: 'AGI', TEC: 'TEC', PAS: 'PAS', END: 'STA' },
-  goals: 'goals', ovr: 'OVR',
-  howUp: 'How your card goes up', howUpT: [
-    ['Tests', 'Real measures (sprint, keepy-uppies, shots…). A mate confirms, and your stat goes up.'],
-    ['My goals', 'Add the video of your goal, your circle sees it.'],
-    ['Play', 'A mini-game for fun: the free kick. Your real SHO and TEC stats change your shot.']],
-  go: 'Go',
-  testsT: 'Tests', testsSub: 'Do the test, the app times or counts, a mate confirms: your card goes up.',
-  rec: 'Best', none: 'none', start: 'Start', begin: 'Begin', stop: 'Stop', plus: '+1 keepy-uppy', minus: '−1', fell: 'The ball dropped',
-  yes: 'Scored', no: 'Missed', stopB: 'I stop', level: 'Level', chronoOn: 'Timer running: your mate taps Stop at the finish.',
-  try: 'Try', of: 'of', witness: 'The mate who confirms', witnessPh: 'Their first name', validate: 'Confirm and level up my card', keep: 'Keep as a try', again: 'Try again',
-  needWitness: 'Write the first name of the mate who saw the test.', tooFast: 'That time isn’t believable: the timer was probably stopped too early. Try again.',
-  newStat: 'Your stat', better: 'New record!', notBetter: 'Not better than your record, your stat stays the same.',
-  TESTS: {
-    VIT: ['20 m sprint', 'Timed by a mate', 'Two cones 20 m apart. Your mate starts the timer when you go and stops it when you pass the 2nd cone.'],
-    TIR: ['Shots on target', 'Counted by a mate', 'Stand 16 m from goal. 10 shots. Your mate marks each shot on target.'],
-    AGI: ['5-10-5 shuttle', 'Timed by a mate', 'Three cones 5 m apart. Your mate starts the timer and stops it when you’re back in the middle.'],
-    TEC: ['Keepy-uppies', 'Counted by a mate', 'Your mate taps +1 for each touch. It ends when the ball hits the ground.'],
-    PAS: ['Passes on target', 'Counted by a mate', 'Two cones 1 m apart, 15 m away. 10 passes. Your mate marks the ones that go between the cones.'],
-    END: ['Beep test', 'Beeps played by the app', 'Two lines 20 m apart. The levels get faster. Stop when you can’t keep up.']},
-  circleT: 'Circle', circleSub: 'A circle is your group of friends, like a WhatsApp group for football: you chat, pick the pitch and time of the match, make the teams and the tactics.',
-  newCircle: 'Create a circle', cName: 'Your group’s name', cNameHelp: 'Make up a name for your group of friends.', cNamePh: 'The Lions', cFriends: 'Your friends’ first names', cFriendsHelp: 'The friends you play football with. Put a comma between each name.', cFriendsPh: 'Yanis, Sami, Adam',
-  needCName: 'Give the circle a name.', needFriend: 'Add at least one mate.', members: 'members', invite: 'Invite', invitePh: 'Mate’s first name',
-  sChat: 'Chat', sMatch: 'Match', sTactic: 'Tactics', sGoals: 'Goals',
-  salons: { gen: '# general', match: '# match' }, write: 'Write in', sendB: 'Send', quick: ['Well played!', 'I’m free', 'When are we playing?'],
-  noMsg: 'No messages yet. Start the chat!', privacy: 'No private messages. Parents can read the chat.',
-  propT: 'Where and when? You decide', propose: '+ Suggest a pitch and a time', pitch: 'The pitch', when: 'Day and time', proposeB: 'Suggest and vote for it',
-  needPitch: 'Pick a pitch.', needWhen: 'Pick a day and time in the future.', already: 'That one is already suggested: vote for it.',
-  by: 'Suggested by', you: 'you', vote: 'vote', votes: 'votes', leading: 'Leading', noProp: 'No suggestion yet. Suggest the first pitch and time!',
-  propNote: 'The most voted suggestion wins. Whoever suggested it books the free 1-hour slot.',
-  teamsT: 'Pick your team', bleus: 'Blues', blancs: 'Whites', join: 'Join', leave: 'Leave', full: 'Full', free: 'Free spot', addFriend: 'Place a mate',
-  tacT: 'Tactics:', tacPick: 'Pick a formation, then drag the players', tacSave: 'Save the tactics', tacSaved: 'Tactics saved', tacJoin: 'First pick your team in the Match tab.', attack: 'Attack',
-  FORM: { losange: 'Diamond 1-2-1', carre: 'Square 2-2', pyramide: 'Pyramid 2-1-1', attaque: 'Attack 1-1-2' },
-  goalsT: 'My goals', goalsSub: 'Add the video of your goal. Your circle sees it in its goals.', addGoal: 'Add my goal', video: 'Your goal video',
-  pickVideo: 'Choose a video', videoHelp: 'MP4, MOV or WebM, 50 MB max', vs: 'The match', vsPh: 'vs FC Les Pins', minute: 'Minute', tech: 'How?', assist: 'The assist',
-  noAssist: 'Nobody', shareIn: 'Share in the circle', publish: 'Add my goal', needVideo: 'Choose your goal video.', tooBig: 'The video is over 50 MB.',
-  TECH: { pd: 'Right foot', pg: 'Left foot', tete: 'Header', cf: 'Free kick' }, min: '′', noGoal: 'No goals yet. The first one is coming!',
-  videoGone: 'Video not kept on this device', del: 'Delete', goalAdded: 'Goal added! Your circle can see it.', noCircleGoal: 'No goals in this circle yet.',
-  playT: 'Play', playSub: 'The free kick: your real SHO and TEC stats play. Swipe from the ball.', best: 'Your best score', pts: 'points',
-  saved: 'Saved', reset: 'Erase everything and start over', resetQ: 'Erase everything? Your card, circles and goals will be gone.', resetYes: 'Yes, erase everything', cancel: 'Cancel',
-  demo: 'Demo: everything stays in this browser.', friendSays: ['Yes!', 'I’m up for it 🔥', 'Fine by me', 'See you at the pitch', 'So good!'],
-  matchMsg: (p, w) => `I suggest ${p}, ${w}.`, statusUp: (k, a, b) => `${k}: ${a} → ${b}`,
-}};
-
-/* ---------- Données ---------- */
-const PITCHES = [['Al Barsha Pond Park', 'Al Barsha'], ['Al Safa Park 2', 'Al Safa'], ['Al Quoz Park', 'Al Quoz'], ['Mirdif Park', 'Mirdif'], ['Al Twar Pond Park', 'Al Twar'], ['Al Nahda Pond Park', 'Al Nahda'], ['Al Mizhar First Park', 'Al Mizhar'], ['Al Warqa Third Park 1', 'Al Warqa']];
-const KEYS = ['VIT', 'TIR', 'AGI', 'TEC', 'PAS', 'END'];
-const TESTS = {
-  VIT: { mode: 'chrono', big: v => fmt(v, 2) + ' s', stat: v => 80 + (3.41 - v) * 45, better: (a, b) => a < b, min: 2.6 },
-  TIR: { mode: 'tally', big: v => v + '/10', stat: v => 48 + v * 4, better: (a, b) => a > b },
-  AGI: { mode: 'chrono', big: v => fmt(v, 2) + ' s', stat: v => 72 + (5.9 - v) * 30, better: (a, b) => a < b, min: 4.2 },
-  TEC: { mode: 'count', big: v => String(v), stat: v => 60 + v * 0.7, better: (a, b) => a > b },
-  PAS: { mode: 'tally', big: v => v + '/10', stat: v => 49 + v * 3, better: (a, b) => a > b },
-  END: { mode: 'beep', big: v => 'Palier ' + v, stat: v => 42 + v * 4, better: (a, b) => a > b },
-};
-const FORMS = { losange: [[50, 88], [50, 68], [22, 50], [78, 50], [50, 28]], carre: [[50, 88], [28, 66], [72, 66], [28, 36], [72, 36]], pyramide: [[50, 88], [30, 68], [70, 68], [50, 46], [50, 26]], attaque: [[50, 88], [50, 66], [50, 46], [30, 26], [70, 26]] };
-const KEY = 'mcf-demo-v1';
-const fresh = () => ({ lang: null, tab: 'card', profile: null, stats: Object.fromEntries(KEYS.map(k => [k, 60])), rec: {}, circles: [], cur: null, sub: 'chat', salon: 'gen', goals: [], best: 0, role: 'player', plan: 'free', billing: 'm', settings: { approveVideos: true, openMatches: true }, hist: [], coachReqs: [], reviews: [] });
-let S = fresh();
-try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && typeof d === 'object') S = Object.assign(fresh(), d); } catch (e) {}
-if (!S.lang) S.lang = (navigator.language || 'fr').slice(0, 2) === 'en' ? 'en' : 'fr';
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-const t = () => TX[S.lang];
-const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const fmt = (n, d) => S.lang === 'fr' ? n.toFixed(d).replace('.', ',') : n.toFixed(d);
-const uid = () => Math.random().toString(36).slice(2, 9);
-const me = () => S.profile ? S.profile.first : '';
-const ini = n => esc(String(n).trim().slice(0, 2).toUpperCase());
-const ovr = () => Math.round(KEYS.reduce((a, k) => a + S.stats[k], 0) / KEYS.length);
-const circle = () => S.circles.find(c => c.id === S.cur) || S.circles[0] || null;
-const hhmm = d => new Date(d).toLocaleTimeString(S.lang, { hour: '2-digit', minute: '2-digit' });
-const whenTxt = iso => { const d = new Date(iso); return d.toLocaleDateString(S.lang, { weekday: 'long', day: 'numeric', month: 'numeric' }) + (S.lang === 'fr' ? ' à ' : ' at ') + d.toLocaleTimeString(S.lang, { hour: '2-digit', minute: '2-digit' }); };
-
-/* ---------- Vidéos des buts : gardées dans IndexedDB ---------- */
-const urls = {};
-let dbp = null;
-function db() {
-  if (!dbp) dbp = new Promise((res, rej) => { try { const r = indexedDB.open('mcf-videos', 1); r.onupgradeneeded = () => r.result.createObjectStore('v'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } });
-  return dbp;
-}
-async function putVideo(id, blob) { urls[id] = URL.createObjectURL(blob); try { const d = await db(); await new Promise((res, rej) => { const tx = d.transaction('v', 'readwrite'); tx.objectStore('v').put(blob, id); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); } catch (e) {} }
-async function loadVideos() {
-  try { const d = await db(); await Promise.all(S.goals.filter(g => !urls[g.id]).map(g => new Promise(res => { const r = d.transaction('v').objectStore('v').get(g.id); r.onsuccess = () => { if (r.result) urls[g.id] = URL.createObjectURL(r.result); res(); }; r.onerror = res; }))); } catch (e) {}
-  render();
-}
-async function delVideo(id) { try { const d = await db(); d.transaction('v', 'readwrite').objectStore('v').delete(id); } catch (e) {} }
-
-/* ---------- Rendu ---------- */
-const app = document.getElementById('app');
-let sheetHTML = '', toastT = null, form = {}, errs = {};
-const ICONS = [
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6"/></svg>',
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg>',
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2 1-4 3-4s3 2 3 4"/></svg>',
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>',
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/></svg>'];
-const TABS = ['card', 'tests', 'circle', 'goals', 'play'];
-const PICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="7" r="3"/><circle cx="16.5" cy="9.5" r="2"/><path d="M2.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6M14 20c0-2.2 1.1-4.5 3-4.5s3 2.3 3 4.5"/><path d="M8 7v0"/></svg>';
-
-function cardHTML(p, st, small) {
-  const T = t(), up = window.__up || {};
-  return `<div class="card" aria-label="${esc(p.nick || p.first)}">
-    <div class="hd"><div class="ovr"><b>${KEYS.reduce((a, k) => a + st[k], 0) / KEYS.length | 0}</b><small>${esc(p.pos)}</small></div>
-    <div><div class="nm">${esc(p.nick || p.first)}</div><div class="cl">${esc(p.club || T.noClub)} · ${esc(T.posL[p.pos] || '')}${p.num ? ' · n°' + esc(p.num) : ''}</div></div></div>
-    <div class="stats">${KEYS.map(k => `<div class="${up[k] ? 'up' : ''}"><b>${st[k]}</b><span>${T.statC[k]} · ${T.statN[k]}</span></div>`).join('')}</div>
-    ${small ? '' : `<div class="ft"><span>${esc(p.cat || '')} · ${esc(T.footL[p.foot] || '')}</span><span>${S.goals.length} ${S.goals.length > 1 ? T.goals : T.goals.slice(0, -1)}</span></div>`}
-  </div>`;
-}
-
-function profileForm(edit) {
-  const T = t(), p = Object.assign({ first: '', nick: '', club: '', pos: 'ATT', foot: 'D', num: '', cat: 'U13' }, edit ? S.profile : {}, form.profile || {});
-  form.profile = p;
-  return `<form data-f="profile" novalidate>
-    <label class="f" for="pf-first">${T.first}</label><input class="in" id="pf-first" name="first" value="${esc(p.first)}" autocomplete="given-name" maxlength="20" data-live>
-    ${errs.first ? `<p class="err">${T.needFirst}</p>` : ''}
-    <label class="f" for="pf-nick">${T.nick}</label><input class="in" id="pf-nick" name="nick" value="${esc(p.nick)}" maxlength="14" placeholder="${S.lang === 'fr' ? 'BUTEUR_10' : 'STRIKER_10'}" data-live>
-    <label class="f" for="pf-club">${T.club}</label><input class="in" id="pf-club" name="club" value="${esc(p.club)}" maxlength="30" placeholder="FC Dubai Juniors" data-live>
-    ${errs.club ? `<p class="err">${T.needClub}</p>` : ''}
-    <label class="f">${T.pos}</label><div class="chips" role="group">${Object.entries(T.posL).map(([k, v]) => `<button type="button" class="chip" data-a="pf" data-k="pos" data-v="${k}" aria-pressed="${p.pos === k}">${v}</button>`).join('')}</div>
-    <div class="row2"><div><label class="f">${T.foot}</label><div class="chips">${Object.entries(T.footL).map(([k, v]) => `<button type="button" class="chip" data-a="pf" data-k="foot" data-v="${k}" aria-pressed="${p.foot === k}">${v}</button>`).join('')}</div></div>
-    <div><label class="f" for="pf-num">${T.num}</label><input class="in" id="pf-num" name="num" value="${esc(p.num)}" inputmode="numeric" maxlength="2" placeholder="9" data-live></div></div>
-    <label class="f">${T.cat}</label><div class="chips">${['U9', 'U11', 'U13', 'U15', 'U17'].map(c => `<button type="button" class="chip" data-a="pf" data-k="cat" data-v="${c}" aria-pressed="${p.cat === c}">${c}</button>`).join('')}</div>
-    <h2>${T.preview}</h2><div id="pv">${cardHTML(Object.assign({}, p, { first: p.first || '…' }), S.stats)}</div>
-    <div style="height:14px"></div><button class="btn" type="submit">${edit ? T.save : T.create}</button>
-  </form>`;
-}
-
-function vWelcome() {
-  const T = t();
-  return `<h1>${T.welcome}</h1><p class="sub">${T.welcomeSub}</p>${profileForm(false)}<p class="note" style="margin-top:14px">${T.demo}</p>`;
-}
-
-function vCard() {
-  const T = t();
-  return `<h1>${T.tabs[0]}</h1>${cardHTML(S.profile, S.stats)}
-  <div style="display:flex;gap:8px;margin-top:10px"><button class="btn alt sm" data-a="editProfile">${T.edit}</button></div>
-  <button class="item" data-a="role" data-v="parent" style="margin-top:12px;border:2px solid var(--act);background:var(--tpale)"><span class="ic" style="background:var(--act);color:#fff">${T.roles.parent.slice(0, 3).toUpperCase()}</span><span class="t"><b>${T.parentCta}</b><span>${T.parentCtaSub}</span></span><span class="go">›</span></button>
-  <h2>${T.howUp}</h2>
-  ${T.howUpT.map(([n, d], i) => `<button class="item" data-a="tab" data-v="${['tests', 'goals', 'play'][i]}"><span class="ic" style="background:${['#e8e7fd', '#e7f6ee', '#fff5e0'][i]};color:${['#3b37e8', '#167a4a', '#a35c00'][i]}">${ICONS[[1, 3, 4][i]].replace('<svg', '<svg width="22" height="22"')}</span><span class="t"><b>${n}</b><span>${d}</span></span><span class="go">${T.go} ›</span></button>`).join('')}
-  ${vReviews()}
-  <p class="note" style="margin-top:18px">${T.demo} <button class="chip" data-a="askReset" style="min-height:32px">${T.reset}</button></p>`;
-}
-
-function vTests() {
-  const T = t();
-  return `<h1>${T.testsT}</h1><p class="sub">${T.testsSub}</p>
-  ${KEYS.map(k => { const [n, tag] = T.TESTS[k], r = S.rec[k]; return `<button class="item" data-a="test" data-k="${k}"><span class="ic" style="background:var(--pale);color:var(--act)">${T.statC[k]}</span><span class="t"><b>${n}</b><span>${T.rec} : ${r != null ? esc(TESTS[k].big(r)) : T.none} · ${T.statC[k]} ${S.stats[k]}</span><span>${tag}</span></span><span class="go">${T.begin} ›</span></button>`; }).join('')}`;
-}
-
-/* --- test en cours --- */
-let RUN = null;
-function openTest(k) {
-  stopRun();
-  const T = t(), [n, tag, how] = T.TESTS[k], m = TESTS[k].mode;
-  RUN = { k, v: 0, res: [], phase: 'ready' };
-  sheet(`<button class="close" data-a="closeSheet" aria-label="Fermer">✕</button><div class="tag act">${T.statC[k]} · ${T.statN[k]}</div><h1 style="margin-top:8px">${n}</h1><p class="note">${tag}</p><p>${how}</p>
-  <div class="big" id="tv" aria-live="polite">${m === 'chrono' ? fmt(0, 2) + ' s' : m === 'tally' ? '0/10' : m === 'beep' ? T.level + ' 1' : '0'}</div>
-  <p class="note" id="tm" style="text-align:center;min-height:20px"></p><div id="tc"><button class="btn" data-a="tGo">${m === 'count' || m === 'tally' ? T.begin : T.start}</button></div>`);
-}
-function stopRun() { if (RUN) { cancelAnimationFrame(RUN.raf); clearInterval(RUN.iv); } }
-const $ = id => document.getElementById(id);
-function tGo() {
-  const T = t(), m = TESTS[RUN.k].mode, tc = $('tc'), tm = $('tm'), tv = $('tv');
-  if (m === 'chrono') {
-    RUN.t0 = performance.now(); tm.textContent = T.chronoOn; tc.innerHTML = `<button class="btn" data-a="tStop" style="min-height:72px;font-size:22px">${T.stop}</button>`;
-    const tick = now => { if (!RUN) return; tv.textContent = fmt((now - RUN.t0) / 1000, 2) + ' s'; RUN.raf = requestAnimationFrame(tick); }; RUN.raf = requestAnimationFrame(tick);
-  } else if (m === 'count') {
-    tc.innerHTML = `<button class="btn" data-a="tPlus" style="min-height:90px;font-size:24px">${T.plus}</button><div style="height:8px"></div><div class="row2"><button class="btn alt" data-a="tMinus">${T.minus}</button><button class="btn alt" data-a="tEnd">${T.fell}</button></div>`;
-  } else if (m === 'tally') {
-    tm.textContent = T.try + ' 1 ' + T.of + ' 10';
-    tc.innerHTML = `<div class="dots" id="td">${'<i></i>'.repeat(10)}</div><div class="row2"><button class="btn" data-a="tYes">${T.yes}</button><button class="btn alt" data-a="tNo">${T.no}</button></div>`;
-  } else {
-    RUN.v = 1; let b = 0; tc.innerHTML = `<button class="btn alt" data-a="tEnd">${T.stopB}</button>`;
-    RUN.iv = setInterval(() => { b++; if (b % 5 === 0) { RUN.v++; tv.textContent = T.level + ' ' + RUN.v; tm.textContent = 'BIP !'; setTimeout(() => { if ($('tm')) $('tm').textContent = ''; }, 400); } }, 700);
-  }
-}
-function tTally(ok) {
-  const T = t(); RUN.res.push(ok); if (ok) RUN.v++;
-  const d = $('td'); if (d) d.children[RUN.res.length - 1].className = ok ? 'y' : 'n';
-  $('tv').textContent = RUN.v + '/10';
-  if (RUN.res.length >= 10) return tResult(RUN.v);
-  $('tm').textContent = T.try + ' ' + (RUN.res.length + 1) + ' ' + T.of + ' 10';
-}
-function tResult(v) {
-  stopRun(); const T = t(), k = RUN.k, def = TESTS[k];
-  if (def.min && v < def.min) { sheet(`<button class="close" data-a="closeSheet" aria-label="✕">✕</button><h1>${esc(def.big(v))}</h1><p class="err">${T.tooFast}</p><div style="height:10px"></div><button class="btn" data-a="test" data-k="${k}">${T.again}</button>`); return; }
-  RUN.v = v; RUN.phase = 'done';
-  const st = Math.max(40, Math.min(99, Math.round(def.stat(v)))), old = S.stats[k], rec = S.rec[k];
-  const better = rec == null || def.better(v, rec);
-  sheet(`<button class="close" data-a="closeSheet" aria-label="✕">✕</button><div class="tag act">${T.TESTS[k][0]}</div>
-  <div class="big">${esc(def.big(v))}</div>
-  <p style="text-align:center">${better ? `<span class="tag ok">${T.better}</span> ${T.newStat} ${T.statC[k]} : <b>${old} → ${Math.max(old, st)}</b>` : T.notBetter}</p>
-  <form data-f="witness" novalidate><label class="f" for="wit">${T.witness}</label><input class="in" id="wit" name="w" placeholder="${T.witnessPh}" maxlength="20" autocomplete="off">
-  <p class="err" id="werr" hidden>${T.needWitness}</p><div style="height:12px"></div>
-  <button class="btn" type="submit">${T.validate}</button></form><div style="height:8px"></div>
-  <div class="row2"><button class="btn alt" data-a="test" data-k="${k}">${T.again}</button><button class="btn alt" data-a="closeSheet">${T.keep}</button></div>`);
-}
-function validateTest(w) {
-  const T = t(), k = RUN.k, def = TESTS[k], v = RUN.v;
-  const st = Math.max(40, Math.min(99, Math.round(def.stat(v)))), old = S.stats[k];
-  if (S.rec[k] == null || def.better(v, S.rec[k])) S.rec[k] = v;
-  if (st > old) { if (!S.hist.length) S.hist.push({ at: Date.now(), ovr: ovr() }); S.stats[k] = st; pushHist(); window.__up = { [k]: 1 }; setTimeout(() => { window.__up = {}; }, 4000); }
-  save(); closeSheet(); S.tab = 'card'; render();
-  toast(st > old ? T.statusUp(T.statC[k], old, st) + ' · ✓ ' + w : T.saved + ' ✓ ' + w);
-}
-
-/* --- cercle --- */
-function vCircle() {
-  const T = t(), c = circle();
-  if (!c || S.newCircle) return `<h1>${T.circleT}</h1><p class="sub">${T.circleSub}</p>${circleForm()}`;
-  return `<h1>${T.circleT}</h1>
-  <div class="chips" style="margin-bottom:6px">${S.circles.map(x => `<button class="chip" data-a="pickCircle" data-v="${x.id}" aria-pressed="${x.id === c.id}">${esc(x.name)}</button>`).join('')}<button class="chip" data-a="newCircle">+ ${T.newCircle}</button></div>
-  <p class="note">${c.members.length + 1} ${T.members} · ${[me(), ...c.members].map(esc).join(', ')}</p>
-  <form data-f="invite" class="send" novalidate><label class="sr" for="inv">${T.invitePh}</label><input class="in" id="inv" name="n" placeholder="${T.invitePh}" maxlength="20"><button class="btn sm" type="submit">${T.invite}</button></form>
-  <div class="seg" role="tablist">${[['chat', T.sChat], ['match', T.sMatch], ['tactic', T.sTactic], ['goals', T.sGoals]].map(([k, v]) => `<button role="tab" data-a="sub" data-v="${k}" aria-pressed="${S.sub === k}" aria-selected="${S.sub === k}">${v}</button>`).join('')}</div>
-  ${S.sub === 'match' ? vMatch(c) : S.sub === 'tactic' ? vTactic(c) : S.sub === 'goals' ? vCircleGoals(c) : vChat(c)}`;
-}
-function circleForm() {
-  const T = t();
-  return `<form data-f="circle" class="box" novalidate><label class="f" for="cn" style="margin-top:0">${T.cName}</label><p class="note" style="margin:-2px 0 6px">${T.cNameHelp}</p><input class="in" id="cn" name="name" placeholder="${T.cNamePh}" maxlength="30">
-  ${errs.cname ? `<p class="err">${T.needCName}</p>` : ''}
-  <label class="f" for="cf">${T.cFriends}</label><p class="note" style="margin:-2px 0 6px">${T.cFriendsHelp}</p><input class="in" id="cf" name="friends" placeholder="${T.cFriendsPh}">
-  ${errs.cfriend ? `<p class="err">${T.needFriend}</p>` : ''}
-  <div style="height:14px"></div><button class="btn" type="submit">${T.newCircle}</button>
-  ${S.circles.length ? `<div style="height:8px"></div><button class="btn alt" type="button" data-a="cancelCircle">${T.cancel}</button>` : ''}</form>`;
-}
-function vChat(c) {
-  const T = t(), list = c.msgs[S.salon] || [];
-  return `<div class="chips" style="margin-bottom:10px">${Object.entries(T.salons).map(([k, v]) => `<button class="chip" data-a="salon" data-v="${k}" aria-pressed="${S.salon === k}">${v}</button>`).join('')}</div>
-  <div class="box"><div class="msgs" id="msgs">${list.length ? list.map(m => `<div class="msg ${m.by === me() ? 'me' : ''}"><span class="av">${ini(m.by)}</span><div><b>${esc(m.by === me() ? (S.profile.nick || m.by) : m.by)}</b><time>${hhmm(m.at)}</time><p>${esc(m.text)}</p></div></div>`).join('') : `<p class="note">${T.noMsg}</p>`}</div></div>
-  <div class="chips" style="margin-top:10px">${T.quick.map(q => `<button class="chip" data-a="quick" data-v="${esc(q)}">${esc(q)}</button>`).join('')}</div>
-  <form data-f="msg" class="send" novalidate><label class="sr" for="mt">${T.write} ${T.salons[S.salon]}</label><input class="in" id="mt" name="m" maxlength="140" placeholder="${T.write} ${T.salons[S.salon]}…" autocomplete="off"><button class="btn sm" type="submit">${T.sendB}</button></form>
-  <p class="note" style="text-align:center">${T.privacy}</p>`;
-}
-function leading(c) { return [...c.match.props].sort((a, b) => b.votes.length - a.votes.length || a.when.localeCompare(b.when))[0]; }
-function myTeam(c) { return c.match.teams.bleus.includes(me()) ? 'bleus' : c.match.teams.blancs.includes(me()) ? 'blancs' : null; }
-function vMatch(c) {
-  const T = t(), L = leading(c), mt = myTeam(c);
-  const min = new Date(Date.now() + 3600e3); min.setMinutes(0, 0, 0);
-  const minS = new Date(min.getTime() - min.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-  return `<h2 style="margin-top:4px">${T.propT}</h2>
-  ${c.match.props.length ? c.match.props.map(p => { const mine = p.votes.includes(me()); return `<button class="prop" data-a="voteProp" data-v="${p.id}" aria-pressed="${mine}"><span class="t"><b>${esc(p.pitch)}</b><span>${esc(whenTxt(p.when))}</span><span>${T.by} ${p.by === me() ? T.you : esc(p.by)}</span></span><span class="v">${L && L.id === p.id && p.votes.length ? `<span class="lead">${T.leading.toUpperCase()}</span>` : ''}${p.votes.length} ${p.votes.length > 1 ? T.votes : T.vote}</span></button>`; }).join('') : `<p class="note">${T.noProp}</p>`}
-  <details class="box" id="propbox" style="margin-top:10px" ${form.propOpen || errs.pitch || errs.when || errs.dup ? 'open' : ''}><summary style="cursor:pointer;font-weight:700;color:var(--act);min-height:28px">${T.propose}</summary>
-  <form data-f="prop" novalidate><label class="f">${T.pitch}</label><div class="chips">${PITCHES.map(([n, z]) => `<button type="button" class="chip" data-a="pickPitch" data-v="${esc(n)}" aria-pressed="${form.pitch === n}">${esc(n)}</button>`).join('')}</div>
-  ${errs.pitch ? `<p class="err">${T.needPitch}</p>` : ''}
-  <label class="f" for="pw">${T.when}</label><input class="in" type="datetime-local" id="pw" name="when" min="${minS}" step="900" value="${esc(form.when || '')}">
-  ${errs.when ? `<p class="err">${T.needWhen}</p>` : ''}${errs.dup ? `<p class="err">${T.already}</p>` : ''}
-  <div style="height:12px"></div><button class="btn" type="submit">${T.proposeB}</button></form></details>
-  <p class="note">${T.propNote}</p>
-  <h2>${T.teamsT}</h2><div class="teams">${['bleus', 'blancs'].map(tm => { const l = c.match.teams[tm], mine = mt === tm, full = l.length >= 5; return `<div class="team ${mine ? 'mine' : ''}"><b style="color:var(--encre)">${tm === 'bleus' ? '🔵' : '⚪'} ${T[tm]}</b> <span class="note">${l.length}/5</span>
-    <ul>${Array.from({ length: 5 }, (_, i) => l[i] ? `<li class="${l[i] === me() ? 'me' : ''}">${esc(l[i] === me() ? (S.profile.nick || me()) : l[i])}</li>` : `<li class="free">${T.free}</li>`).join('')}</ul>
-    ${mine ? `<button class="btn alt sm" style="width:100%" data-a="leaveTeam">${T.leave}</button>` : `<button class="btn sm" style="width:100%" data-a="joinTeam" data-v="${tm}" ${full ? 'disabled' : ''}>${full ? T.full : T.join}</button>`}
-    ${!full ? `<select class="in" style="height:38px;margin-top:6px;font-size:13px" data-a="placeFriend" data-v="${tm}" aria-label="${T.addFriend} (${T[tm]})"><option value="">${T.addFriend}…</option>${c.members.filter(m => !c.match.teams.bleus.includes(m) && !c.match.teams.blancs.includes(m)).map(m => `<option>${esc(m)}</option>`).join('')}</select>` : ''}</div>`; }).join('')}</div>`;
-}
-function vTactic(c) {
-  const T = t(), tm = myTeam(c);
-  if (!tm) return `<div class="box"><p>${T.tacJoin}</p><button class="btn" data-a="sub" data-v="match">${T.sMatch} ›</button></div>`;
-  const l = c.match.teams[tm], pos = c.match.pos[tm] || {};
-  const spots = l.map((n, i) => { const d = FORMS.losange[i % 5]; return { n, x: pos[n] ? pos[n][0] : d[0], y: pos[n] ? pos[n][1] : d[1] }; });
-  return `<h2 style="margin-top:4px">${T.tacT} ${T[tm]}</h2><p class="note">${T.tacPick}</p>
-  <div class="chips" style="margin-bottom:10px">${Object.entries(T.FORM).map(([k, v]) => `<button class="chip" data-a="form" data-v="${k}">${v}</button>`).join('')}</div>
-  <div class="pitch" id="pitch" data-team="${tm}" role="group" aria-label="${T.attack}">
-  <svg viewBox="0 0 200 300" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5" aria-hidden="true"><rect x="8" y="8" width="184" height="284" rx="4"/><line x1="8" y1="150" x2="192" y2="150"/><circle cx="100" cy="150" r="26"/><path d="M60 8v34a40 40 0 0 0 80 0V8M60 292v-34a40 40 0 0 1 80 0v34"/><text x="100" y="24" fill="rgba(255,255,255,.55)" stroke="none" font-size="8" font-weight="700" text-anchor="middle" font-family="Inter">${T.attack.toUpperCase()}</text></svg>
-  ${spots.map(s => `<button class="tok ${tm === 'bleus' ? 'b' : 'w'} ${s.n === me() ? 'me' : ''}" data-n="${esc(s.n)}" style="left:${s.x}%;top:${s.y}%" aria-label="${esc(s.n)}"><span>${ini(s.n === me() ? (S.profile.nick || s.n) : s.n)}</span><span>${esc(s.n === me() ? T.you : s.n)}</span></button>`).join('')}
-  </div><div style="height:10px"></div><button class="btn" data-a="saveTactic" id="tsave">${T.tacSave}</button>`;
-}
-function goalCard(g, withDel) {
-  const T = t(), c = S.circles.find(x => x.id === g.circle);
-  return `<div class="goal"><div class="h"><b>${esc(S.profile.nick || me())} · ${esc(g.min)}${T.min}</b><span class="note">${esc(g.vs || '')}</span></div>
-  ${urls[g.id] ? `<video src="${urls[g.id]}" controls playsinline preload="metadata"></video>` : `<p class="note">🎬 ${T.videoGone}</p>`}
-  <p class="note" style="margin:8px 0 0">${esc(T.TECH[g.tech] || '')}${g.assist ? ' · ' + T.assist + ' : ' + esc(g.assist) : ''}${c ? ' · ' + esc(c.name) : ''}</p>
-  ${g.status === 'wait' ? `<span class="tag al">${T.waitParent}</span>` : g.status === 'no' ? `<span class="tag" style="background:#fde8e7;color:var(--ref)">${T.refused}</span>` : ''}
-  ${withDel ? `<button class="chip" style="margin-top:8px;min-height:32px" data-a="delGoal" data-v="${g.id}">${T.del}</button>` : ''}</div>`;
-}
-function vCircleGoals(c) { const T = t(), l = S.goals.filter(g => g.circle === c.id && (g.status || 'ok') === 'ok'); return l.length ? l.map(g => goalCard(g)).join('') : `<p class="note">${T.noCircleGoal}</p><button class="btn" data-a="tab" data-v="goals">${T.addGoal}</button>`; }
-
-/* --- mes buts --- */
-function vGoals() {
-  const T = t(), c = circle(), f = form.goal || (form.goal = { tech: 'pd', min: '', vs: '', assist: '', circle: c ? c.id : '' });
-  return `<h1>${T.goalsT}</h1><p class="sub">${T.goalsSub}</p>
-  <form data-f="goal" class="box" novalidate>
-    <label class="f" style="margin-top:0">${T.video}</label>
-    <label class="drop" for="gv">${form.videoURL ? `<video src="${form.videoURL}" controls playsinline></video>` : `<b>${T.pickVideo}</b><span class="note">${T.videoHelp}</span>`}</label>
-    <input class="sr" type="file" id="gv" accept="video/mp4,video/quicktime,video/webm,video/*">
-    ${errs.video ? `<p class="err">${errs.video}</p>` : ''}
-    <label class="f">${T.tech}</label><div class="chips">${Object.entries(T.TECH).map(([k, v]) => `<button type="button" class="chip" data-a="gf" data-k="tech" data-v="${k}" aria-pressed="${f.tech === k}">${v}</button>`).join('')}</div>
-    <div class="row2"><div><label class="f" for="gvs">${T.vs}</label><input class="in" id="gvs" name="vs" value="${esc(f.vs)}" placeholder="${T.vsPh}" maxlength="40"></div>
-    <div><label class="f" for="gmin">${T.minute}</label><input class="in" id="gmin" name="min" value="${esc(f.min)}" inputmode="numeric" maxlength="3" placeholder="12"></div></div>
-    ${S.circles.length ? `<label class="f">${T.shareIn}</label><div class="chips">${S.circles.map(x => `<button type="button" class="chip" data-a="gf" data-k="circle" data-v="${x.id}" aria-pressed="${f.circle === x.id}">${esc(x.name)}</button>`).join('')}</div>
-    <label class="f">${T.assist}</label><div class="chips"><button type="button" class="chip" data-a="gf" data-k="assist" data-v="" aria-pressed="${!f.assist}">${T.noAssist}</button>${((S.circles.find(x => x.id === f.circle) || {}).members || []).map(m => `<button type="button" class="chip" data-a="gf" data-k="assist" data-v="${esc(m)}" aria-pressed="${f.assist === m}">${esc(m)}</button>`).join('')}</div>` : ''}
-    <div style="height:14px"></div><button class="btn" type="submit">${T.publish}</button>
-  </form>
-  <h2>${T.goalsT} · ${S.goals.length}</h2>${S.goals.length ? S.goals.map(g => goalCard(g, true)).join('') : `<p class="note">${T.noGoal}</p>`}`;
-}
-
-/* --- jouer --- */
-function vPlay() {
-  const T = t(), p = S.profile, c = circle();
-  const q = new URLSearchParams({ lang: S.lang, name: (p.nick || p.first).toUpperCase(), tir: S.stats.TIR, tec: S.stats.TEC, ovr: ovr(), pos: p.pos, friend: c && c.members[0] ? c.members[0] : 'Yanis', circle: c ? c.name : 'Les Lions U13' });
-  return `<h1>${T.playT}</h1><p class="sub">${T.playSub}${S.best ? ` <span class="tag act">${T.best} : ${S.best} ${T.pts}</span>` : ''}</p>
-  <div class="game"><iframe src="jeu.html?${q}" title="${T.playT}"></iframe></div>`;
-}
-
-/* ---------- Parent et coach ---------- */
-Object.assign(TX.fr, {
-  roles: { player: 'Joueur', parent: 'Parent', coach: 'Coach' }, parentCta: 'Espace parent', parentCtaSub: 'Le parent voit la carte, valide les vidéos et choisit la formule payante.', seePlans: 'Voir les formules (Gratuit, 5 €, 8 €)',
-  pT: 'Espace parent', pSub: 'Tu vois la carte de ton enfant, tu valides ce qu’il partage et tu choisis la formule.',
-  pNoChild: 'Ton enfant n’a pas encore créé sa carte.', pGoChild: 'Créer sa carte (côté joueur)',
-  pProg: 'Sa progression', pStart: 'au début', pNow: 'aujourd’hui', pRecs: 'Ses records', pGoals: 'buts', pTests: 'tests validés',
-  pValid: 'À valider', pNothing: 'Rien à valider. Tout est à jour.', pShare: 'Partager', pRefuse: 'Refuser', pWaitGoal: 'veut partager ce but dans',
-  pSettings: 'Ce que tu autorises', setVideos: 'Je valide ses vidéos avant qu’elles soient partagées', setOpen: 'Il peut rejoindre des matchs avec d’autres joueurs',
-  pCircles: 'Ses cercles', pRead: 'Lire la discussion', pReadOnly: 'Tu lis sans écrire : pas de messages privés entre enfants.', pNoCircle: 'Pas encore de cercle.',
-  pCoach: 'Le coach', pCoachSub: 'Envoie un lien au coach : il note le match sans créer de compte.', pVs: 'Le match à noter', pVsPh: 'vs FC Les Pins · 2-1', pCreateLink: 'Créer le lien pour le coach',
-  pNeedVs: 'Écris le match à noter.', pLinkReady: 'Lien prêt. Envoie-le au coach :', pOpenCoach: 'Ouvrir la page du coach', pWaiting: 'En attente de la note',
-  pPlans: 'La formule', plan: 'Formule actuelle', monthly: 'Par mois', yearly: 'Par an', choose: 'Choisir', current: 'Ta formule', planOn: 'Formule activée (démo, aucun paiement)',
-  payNote: 'Démo : aucun paiement n’est demandé ici. Dans la vraie appli, le paiement passe par l’App Store ou Google Play.',
-  PLANS: [
-    { id: 'free', n: 'Gratuit', s: 'Pour commencer', m: '0 €', y: '0 €', f: ['La carte et tous les tests', 'Vidéos de but', '1 cercle de potes', '3 notes du coach par mois'] },
-    { id: 'pass', n: 'Pass Famille', s: 'Le plus choisi', m: '5 € / mois', y: '50 € / an', f: ['Tout le gratuit', 'Cercles illimités', 'Notes du coach illimitées', 'Bilan de progrès chaque mois', 'Jusqu’à 2 enfants'] },
-    { id: 'plus', n: 'Pass Famille+', s: 'Grandes familles', m: '8 € / mois', y: '80 € / an', f: ['Tout le Pass Famille', 'Jusqu’à 4 enfants', 'Résumé de saison en vidéo'] }],
-  limitCircle: 'Avec la formule Gratuite, on a 1 cercle. Demande à ton parent le Pass Famille pour en créer d’autres.', askParent: 'Montrer à mon parent',
-  limitCoach: 'Formule Gratuite : 3 notes du coach par mois. Passe au Pass Famille pour en avoir plus.',
-  waitParent: 'En attente de ton parent', refused: 'Refusé par ton parent',
-  cT: 'Noter le match', cWho: 'Cette page est pour ton coach (ton entraîneur), pas pour toi. Ton parent lui envoie le lien, et le coach donne une note à ton match. Si tu es le joueur, appuie sur « Joueur » en haut.', cFrom: 'Lien reçu des parents · sans compte', cNone: 'Aucun lien pour l’instant. Les parents créent le lien dans leur espace.', cGoParent: 'Aller à l’espace parent',
-  cNote: 'La note du match', cCrit: 'Les 4 critères', CRIT: ['Technique', 'Placement', 'Engagement', 'Esprit d’équipe'], cTips: 'Un conseil', TIPS: ['Bon pressing', 'Joue vers l’avant', 'Travaille ton pied faible', 'Parle à tes coéquipiers'],
-  cComment: 'Un mot pour le joueur', cCommentPh: 'Bravo pour ton match…', cName: 'Le nom du coach', cNamePh: 'Coach Karim', cSend: 'Envoyer au joueur et à ses parents', cNeedName: 'Écris ton nom.',
-  cSent: 'Note envoyée ! Le joueur et ses parents la voient.', cOf: 'sur 5', revT: 'Notes du coach', revNone: 'Pas encore de note du coach.', revAsk: 'Ton parent peut créer un lien pour que ton coach note ton match.', by2: 'par',
-});
-Object.assign(TX.en, {
-  roles: { player: 'Player', parent: 'Parent', coach: 'Coach' }, parentCta: 'Parent area', parentCtaSub: 'The parent sees the card, approves videos and picks the paid plan.', seePlans: 'See the plans (Free, €5, €8)',
-  pT: 'Parent area', pSub: 'See your child’s card, approve what they share and choose the plan.',
-  pNoChild: 'Your child hasn’t created their card yet.', pGoChild: 'Create their card (player side)',
-  pProg: 'Their progress', pStart: 'at the start', pNow: 'today', pRecs: 'Their records', pGoals: 'goals', pTests: 'confirmed tests',
-  pValid: 'To approve', pNothing: 'Nothing to approve. All up to date.', pShare: 'Share', pRefuse: 'Refuse', pWaitGoal: 'wants to share this goal in',
-  pSettings: 'What you allow', setVideos: 'I approve their videos before they’re shared', setOpen: 'They can join matches with other players',
-  pCircles: 'Their circles', pRead: 'Read the chat', pReadOnly: 'You read without writing: no private messages between children.', pNoCircle: 'No circle yet.',
-  pCoach: 'The coach', pCoachSub: 'Send the coach a link: they rate the match without creating an account.', pVs: 'The match to rate', pVsPh: 'vs FC Les Pins · 2-1', pCreateLink: 'Create the coach link',
-  pNeedVs: 'Write the match to rate.', pLinkReady: 'Link ready. Send it to the coach:', pOpenCoach: 'Open the coach page', pWaiting: 'Waiting for the rating',
-  pPlans: 'The plan', plan: 'Current plan', monthly: 'Monthly', yearly: 'Yearly', choose: 'Choose', current: 'Your plan', planOn: 'Plan activated (demo, no payment)',
-  payNote: 'Demo: no payment is asked here. In the real app, payment goes through the App Store or Google Play.',
-  PLANS: [
-    { id: 'free', n: 'Free', s: 'To get started', m: '€0', y: '€0', f: ['The card and all the tests', 'Goal videos', '1 circle of mates', '3 coach ratings a month'] },
-    { id: 'pass', n: 'Family Pass', s: 'Most popular', m: '€5 / month', y: '€50 / year', f: ['Everything in Free', 'Unlimited circles', 'Unlimited coach ratings', 'Monthly progress report', 'Up to 2 children'] },
-    { id: 'plus', n: 'Family Pass+', s: 'Big families', m: '€8 / month', y: '€80 / year', f: ['Everything in Family Pass', 'Up to 4 children', 'Season recap video'] }],
-  limitCircle: 'With the Free plan you get 1 circle. Ask your parent for the Family Pass to create more.', askParent: 'Show my parent',
-  limitCoach: 'Free plan: 3 coach ratings a month. Get the Family Pass for more.',
-  waitParent: 'Waiting for your parent', refused: 'Refused by your parent',
-  cT: 'Rate the match', cWho: 'This page is for your coach (your trainer), not for you. Your parent sends them the link, and the coach rates your match. If you’re the player, tap “Player” at the top.', cFrom: 'Link from the parents · no account', cNone: 'No link yet. Parents create the link in their area.', cGoParent: 'Go to the parent area',
-  cNote: 'Match rating', cCrit: 'The 4 criteria', CRIT: ['Technique', 'Positioning', 'Commitment', 'Team spirit'], cTips: 'A tip', TIPS: ['Good pressing', 'Play forward', 'Work on your weak foot', 'Talk to your teammates'],
-  cComment: 'A word for the player', cCommentPh: 'Well done on your match…', cName: 'The coach’s name', cNamePh: 'Coach Karim', cSend: 'Send to the player and their parents', cNeedName: 'Write your name.',
-  cSent: 'Rating sent! The player and their parents can see it.', cOf: 'out of 5', revT: 'Coach ratings', revNone: 'No coach rating yet.', revAsk: 'Your parent can create a link so your coach rates your match.', by2: 'by',
-});
-const nfmt = n => S.lang === 'fr' ? String(n).replace('.', ',') : String(n);
-function reviewCard(r) {
-  const T = t();
-  return `<div class="box"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div><b style="color:var(--encre)">${esc(r.vs)}</b><div class="note">${T.by2} ${esc(r.coach)} · ${new Date(r.at).toLocaleDateString(S.lang)}</div></div><span class="ovr" style="width:58px;height:58px"><b style="font-size:24px">${nfmt(r.note)}</b><small>/10</small></span></div>
-  <div class="row2" style="margin-top:10px">${T.CRIT.map((c, i) => `<div class="note">${c} <b style="color:var(--or);letter-spacing:1px">${'★'.repeat(r.crit[i])}<span style="color:var(--tf)">${'★'.repeat(5 - r.crit[i])}</span></b></div>`).join('')}</div>
-  ${r.tips.length || r.comment ? `<p style="margin:10px 0 0;font-style:italic">« ${esc([r.tips.map(i => T.TIPS[i]).join(', '), r.comment].filter(Boolean).join('. '))} »</p>` : ''}</div>`;
-}
-function vReviews() {
-  const T = t();
-  return `<h2>${T.revT}</h2>${S.reviews.length ? S.reviews.map(reviewCard).join('') : `<p class="note">${T.revNone} ${T.revAsk}</p>`}`;
-}
-function vParent() {
-  const T = t();
-  if (!S.profile) return `<h1>${T.pT}</h1><div class="box"><p>${T.pNoChild}</p><button class="btn" data-a="role" data-v="player">${T.pGoChild}</button></div>`;
-  const p = S.profile, h = S.hist.length ? S.hist : [{ at: Date.now(), ovr: ovr() }], first = h[0].ovr, mx = Math.max(...h.map(x => x.ovr), first + 1), mn = Math.min(...h.map(x => x.ovr)) - 2;
-  const pend = S.goals.filter(g => g.status === 'wait');
-  const plan = T.PLANS.find(x => x.id === S.plan);
-  return `<h1>${T.pT}</h1><p class="sub">${T.pSub}</p>
-  <div class="box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px"><div><div class="note">${T.plan}</div><b style="color:var(--encre)">${plan.n}</b> <span class="note">${S.billing === 'y' ? plan.y : plan.m}</span></div><button class="btn sm" data-a="goPlans">${T.seePlans.split(' (')[0]} ›</button></div>
-  ${cardHTML(p, S.stats)}
-  <h2>${T.pProg}</h2><div class="box"><div style="display:flex;align-items:flex-end;gap:4px;height:90px">${h.slice(-12).map(x => `<div title="${x.ovr}" style="flex:1;background:var(--act);border-radius:4px 4px 0 0;height:${Math.max(8, (x.ovr - mn) / (mx - mn) * 100)}%"></div>`).join('')}</div>
-  <div style="display:flex;justify-content:space-between" class="note"><span>${first} ${T.pStart}</span><b style="color:var(--act)">${ovr()} ${T.pNow}</b></div>
-  <p class="note" style="margin:8px 0 0">${Object.keys(S.rec).length} ${T.pTests} · ${S.goals.filter(g => g.status !== 'no').length} ${T.pGoals}${Object.keys(S.rec).length ? ' · ' + T.pRecs + ' : ' + Object.entries(S.rec).map(([k, v]) => T.statC[k] + ' ' + esc(TESTS[k].big(v))).join(', ') : ''}</p></div>
-  <h2>${T.pValid}${pend.length ? ` <span class="tag al">${pend.length}</span>` : ''}</h2>
-  ${pend.length ? pend.map(g => { const c = S.circles.find(x => x.id === g.circle); return `<div class="goal"><p style="margin:0 0 8px"><b>${esc(p.first)}</b> ${T.pWaitGoal} <b>${esc(c ? c.name : '—')}</b></p>${urls[g.id] ? `<video src="${urls[g.id]}" controls playsinline preload="metadata"></video>` : ''}<p class="note">${esc(T.TECH[g.tech])}, ${esc(g.min)}${T.min}${g.vs ? ' · ' + esc(g.vs) : ''}</p><div class="row2"><button class="btn alt sm" style="width:100%" data-a="refuseGoal" data-v="${g.id}">${T.pRefuse}</button><button class="btn sm" style="width:100%" data-a="approveGoal" data-v="${g.id}">${T.pShare}</button></div></div>`; }).join('') : `<p class="note">${T.pNothing}</p>`}
-  <h2>${T.pSettings}</h2><div class="box">
-  ${[['approveVideos', T.setVideos], ['openMatches', T.setOpen]].map(([k, v]) => `<label style="display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer"><input type="checkbox" data-a="setting" data-v="${k}" ${S.settings[k] ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--act)"><span>${v}</span></label>`).join('')}</div>
-  <h2>${T.pCircles}</h2>${S.circles.length ? S.circles.map(c => `<div class="box"><b style="color:var(--encre)">${esc(c.name)}</b><div class="note">${c.members.length + 1} ${T.members} · ${[p.first, ...c.members].map(esc).join(', ')}</div>
-    <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;color:var(--act);min-height:32px">${T.pRead}</summary><p class="note">${T.pReadOnly}</p><div class="msgs">${[...c.msgs.gen, ...c.msgs.match].sort((a, b) => a.at - b.at).slice(-30).map(m => `<div class="msg"><span class="av">${ini(m.by)}</span><div><b>${esc(m.by)}</b><time>${hhmm(m.at)}</time><p>${esc(m.text)}</p></div></div>`).join('') || `<p class="note">${T.noMsg}</p>`}</div></details></div>`).join('') : `<p class="note">${T.pNoCircle}</p>`}
-  <h2>${T.pCoach}</h2><div class="box"><p class="note" style="margin-top:0">${T.pCoachSub}</p>
-  ${S.coachReqs.filter(r => !r.done).map(r => `<div style="background:var(--tpale);border:1px solid var(--pale);border-radius:10px;padding:10px;margin-bottom:10px"><div class="note">${T.pLinkReady}</div><b style="word-break:break-all;color:var(--act)">macartefoot.app/noter/${esc(r.code)}</b><div class="note">${esc(r.vs)} · <span class="tag al">${T.pWaiting}</span></div><div style="height:8px"></div><button class="btn sm" data-a="openCoach">${T.pOpenCoach} ›</button></div>`).join('')}
-  <form data-f="coachReq" novalidate><label class="f" for="cvs" style="margin-top:0">${T.pVs}</label><input class="in" id="cvs" name="vs" placeholder="${T.pVsPh}" maxlength="40">
-  ${errs.cvs ? `<p class="err">${errs.cvs}</p>` : ''}<div style="height:10px"></div><button class="btn" type="submit">${T.pCreateLink}</button></form></div>
-  ${S.reviews.length ? vReviews() : ''}
-  <h2 id="plans">${T.pPlans}</h2><div class="seg" role="group">${[['m', T.monthly], ['y', T.yearly]].map(([k, v]) => `<button data-a="billing" data-v="${k}" aria-pressed="${S.billing === k}">${v}</button>`).join('')}</div>
-  ${T.PLANS.map(pl => `<div class="box" style="${S.plan === pl.id ? 'border:2px solid var(--act)' : ''}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b style="color:var(--encre);font-size:17px">${pl.n}</b><b style="color:var(--act)">${S.billing === 'y' ? pl.y : pl.m}</b></div><div class="note">${pl.s}</div>
-    <ul style="margin:8px 0;padding-left:18px">${pl.f.map(x => `<li>${x}</li>`).join('')}</ul>
-    ${S.plan === pl.id ? `<span class="tag ok">✓ ${T.current}</span>` : `<button class="btn sm" data-a="pickPlan" data-v="${pl.id}">${T.choose} ${pl.n}</button>`}</div>`).join('')}
-  <p class="note">${T.payNote}</p>`;
-}
-function vCoach() {
-  const T = t(), r = S.coachReqs.find(x => !x.done);
-  if (!S.profile || !r) return `<h1>${T.cT}</h1><div class="box" style="background:var(--alf);border-color:#f3d9a6;margin-bottom:10px"><p style="margin:0">${T.cWho}</p></div><div class="box"><p>${T.cNone}</p><button class="btn" data-a="role" data-v="parent">${T.cGoParent}</button></div>${S.reviews.length ? vReviews() : ''}`;
-  const f = form.coach || (form.coach = { note: 7, crit: [3, 3, 3, 3], tips: [], comment: '', name: '' });
-  return `<div class="box" style="background:var(--alf);border-color:#f3d9a6;margin-bottom:10px"><b style="color:var(--al)">${T.roles.coach}</b><p style="margin:4px 0 0">${T.cWho}</p></div><p class="note" style="background:var(--surf);border:1px solid var(--trait);border-radius:99px;padding:6px 12px;display:inline-block">🔗 macartefoot.app/noter/${esc(r.code)}</p>
-  <p class="note">${T.cFrom}</p><h1>${T.cT} : ${esc(S.profile.nick || S.profile.first)}</h1><p class="sub">${esc(r.vs)} · ${esc(S.profile.club)} · ${esc(T.posL[S.profile.pos])}</p>
-  <form data-f="coach" novalidate>
-  <div class="box" style="text-align:center"><b>${T.cNote}</b><div class="big" id="nv">${nfmt(f.note)}</div><input type="range" id="note" min="4" max="10" step="0.5" value="${f.note}" style="width:100%;accent-color:var(--act)" aria-label="${T.cNote}"><div style="display:flex;justify-content:space-between" class="note"><span>4</span><span>10</span></div></div>
-  <h2>${T.cCrit}</h2><div class="box">${T.CRIT.map((c, i) => `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px"><span>${c}</span><span>${[1, 2, 3, 4, 5].map(k => `<button type="button" data-a="star" data-i="${i}" data-v="${k}" aria-label="${c} ${k} ${T.cOf}" style="border:0;background:none;font-size:24px;width:34px;height:40px;color:${k <= f.crit[i] ? 'var(--or)' : 'var(--tf)'}">★</button>`).join('')}</span></div>`).join('')}</div>
-  <h2>${T.cTips}</h2><div class="chips">${T.TIPS.map((x, i) => `<button type="button" class="chip" data-a="tip" data-v="${i}" aria-pressed="${f.tips.includes(i)}">${x}</button>`).join('')}</div>
-  <label class="f" for="ccm">${T.cComment}</label><input class="in" id="ccm" name="comment" value="${esc(f.comment)}" maxlength="140" placeholder="${T.cCommentPh}">
-  <label class="f" for="ccn">${T.cName}</label><input class="in" id="ccn" name="name" value="${esc(f.name)}" maxlength="30" placeholder="${T.cNamePh}">
-  ${errs.cname2 ? `<p class="err">${T.cNeedName}</p>` : ''}
-  <div style="height:14px"></div><button class="btn" type="submit">${T.cSend}</button></form>`;
-}
-function keepCoachInputs() { const a = $('ccm'), b = $('ccn'); if (form.coach) { if (a) form.coach.comment = a.value; if (b) form.coach.name = b.value; } }
-function pushHist() { const o = ovr(); if (!S.hist.length || S.hist[S.hist.length - 1].ovr !== o) S.hist.push({ at: Date.now(), ovr: o }); }
-
-function render() {
-  const T = t(); document.documentElement.lang = S.lang;
-  const view = S.role === 'parent' ? vParent() : S.role === 'coach' ? vCoach() : !S.profile ? vWelcome() : S.editing ? `<h1>${T.edit}</h1>${profileForm(true)}<div style="height:8px"></div><button class="btn alt" data-a="cancelEdit">${T.cancel}</button>`
-    : { card: vCard, tests: vTests, circle: vCircle, goals: vGoals, play: vPlay }[S.tab]();
-  const keepPlay = S.role === 'player' && S.profile && S.tab === 'play' && app.querySelector('.game iframe');
-  if (keepPlay && !S.editing && !sheetHTML) return; // ne recharge pas le jeu en pleine partie
-  app.innerHTML = `<div class="stick"><div class="top"><div class="brand"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z" fill="#fff"/></svg></span>${T.brand}</div>
-    ${S.profile && S.role === 'player' ? `<button class="btn sm" data-a="tab" data-v="parent" style="min-height:34px;padding:0 12px">${PICON.replace('<svg', '<svg width="18" height="18"')}${T.tabParent}</button>` : ''}<div class="lang" role="group" aria-label="Langue / Language">${['fr', 'en'].map(l => `<button lang="${l}" data-a="lang" data-v="${l}" aria-pressed="${S.lang === l}">${l.toUpperCase()}</button>`).join('')}</div></div>
-    <div style="padding:6px 16px 0"><div class="seg roles" role="group" aria-label="Rôle" style="margin:0">${['player', 'parent', 'coach'].map(r => `<button data-a="role" data-v="${r}" aria-pressed="${S.role === r}">${T.roles[r]}</button>`).join('')}</div></div></div>
-    <main>${view}</main>
-    ${S.profile && !S.editing ? `<nav class="tabs" aria-label="Menu">${TABS.map((k, i) => `<button data-a="tab" data-v="${k}" ${S.role === 'player' && S.tab === k ? 'aria-current="page"' : ''}>${ICONS[i]}${T.tabs[i]}</button>`).join('')}<button data-a="tab" data-v="parent" ${S.role !== 'player' ? 'aria-current="page"' : ''}>${PICON}${T.tabParent}</button></nav>` : ''}
-    ${sheetHTML ? `<div class="sheet" role="dialog" aria-modal="true"><div class="in-s">${sheetHTML}</div></div>` : ''}`;
-  const ms = $('msgs'); if (ms) ms.scrollTop = ms.scrollHeight;
-  if (S.tab === 'circle' && S.sub === 'tactic') bindPitch();
-}
-function sheet(h) { sheetHTML = h; const s = app.querySelector('.sheet .in-s'); if (s) s.innerHTML = h; else { app.insertAdjacentHTML('beforeend', `<div class="sheet" role="dialog" aria-modal="true"><div class="in-s">${h}</div></div>`); } }
-function closeSheet() { stopRun(); RUN = RUN && RUN.phase === 'done' ? RUN : null; sheetHTML = ''; const s = app.querySelector('.sheet'); if (s) s.remove(); }
-function toast(m) { let el = document.querySelector('.toast'); if (!el) { el = document.createElement('div'); el.className = 'toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); } el.textContent = m; clearTimeout(toastT); toastT = setTimeout(() => el.remove(), 2600); }
-function go(tab) { if (tab === 'parent') { S.role = 'parent'; S.editing = false; errs = {}; save(); app.innerHTML = ''; render(); scrollTo(0, 0); return; } S.role = 'player'; S.tab = tab; S.editing = false; errs = {}; save(); app.innerHTML = ''; render(); scrollTo(0, 0); }
-
-/* --- tactique : on glisse --- */
-function bindPitch() {
-  const pitch = $('pitch'); if (!pitch) return;
-  pitch.querySelectorAll('.tok').forEach(tok => {
-    tok.addEventListener('pointerdown', e => {
-      e.preventDefault(); tok.setPointerCapture(e.pointerId);
-      const mv = ev => { const r = pitch.getBoundingClientRect(); const x = Math.max(8, Math.min(92, (ev.clientX - r.left) / r.width * 100)), y = Math.max(6, Math.min(94, (ev.clientY - r.top) / r.height * 100)); tok.style.left = x + '%'; tok.style.top = y + '%'; dirtyTactic(); };
-      const up = () => { tok.removeEventListener('pointermove', mv); tok.removeEventListener('pointerup', up); };
-      tok.addEventListener('pointermove', mv); tok.addEventListener('pointerup', up);
+<script>window.addEventListener('error',function(e){var b=document.getElementById('boot');if(b){b.style.color='#c0322b';b.textContent=((navigator.language||'fr').slice(0,2)==='en'?'Your browser is too old for this app. Please update Safari or open it in Chrome. ':'Ton navigateur est trop ancien. Mets Safari à jour ou ouvre le lien dans Chrome. ')+'('+(e.message||'')+')';}});if(!Object.fromEntries){Object.fromEntries=function(l){var o={};Array.from(l).forEach(function(p){o[p[0]]=p[1]});return o}}</script>
+<script>document.getElementById("boot").textContent = (navigator.language || "fr").slice(0, 2) === "en" ? "My Football Card \xB7 loading\u2026" : "Ma Carte Foot \xB7 chargement\u2026";
+</script>
+<script>{
+  let db2 = function() {
+    if (!dbp) dbp = new Promise((res, rej) => {
+      try {
+        const r = indexedDB.open("mcf-videos", 1);
+        r.onupgradeneeded = () => r.result.createObjectStore("v");
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error);
+      } catch (e) {
+        rej(e);
+      }
     });
-    tok.addEventListener('keydown', e => { const d = { ArrowLeft: [-3, 0], ArrowRight: [3, 0], ArrowUp: [0, -3], ArrowDown: [0, 3] }[e.key]; if (!d) return; e.preventDefault(); tok.style.left = Math.max(8, Math.min(92, parseFloat(tok.style.left) + d[0])) + '%'; tok.style.top = Math.max(6, Math.min(94, parseFloat(tok.style.top) + d[1])) + '%'; dirtyTactic(); });
+    return dbp;
+  }, cardHTML2 = function(p, st, small) {
+    const T = t(), up = window.__up || {};
+    return '<div class="card" aria-label="'.concat(esc(p.nick || p.first), '">\n    <div class="hd"><div class="ovr"><b>').concat(KEYS.reduce((a, k) => a + st[k], 0) / KEYS.length | 0, "</b><small>").concat(esc(p.pos), '</small></div>\n    <div><div class="nm">').concat(esc(p.nick || p.first), '</div><div class="cl">').concat(esc(p.club || T.noClub), " \xB7 ").concat(esc(T.posL[p.pos] || "")).concat(p.num ? " \xB7 n\xB0" + esc(p.num) : "", '</div></div></div>\n    <div class="stats">').concat(KEYS.map((k) => '<div class="'.concat(up[k] ? "up" : "", '"><b>').concat(st[k], "</b><span>").concat(T.statC[k], " \xB7 ").concat(T.statN[k], "</span></div>")).join(""), "</div>\n    ").concat(small ? "" : '<div class="ft"><span>'.concat(esc(p.cat || ""), " \xB7 ").concat(esc(T.footL[p.foot] || ""), "</span><span>").concat(S.goals.length, " ").concat(S.goals.length > 1 ? T.goals : T.goals.slice(0, -1), "</span></div>"), "\n  </div>");
+  }, profileForm2 = function(edit) {
+    const T = t(), p = Object.assign({ first: "", nick: "", club: "", pos: "ATT", foot: "D", num: "", cat: "U13" }, edit ? S.profile : {}, form.profile || {});
+    form.profile = p;
+    return '<form data-f="profile" novalidate>\n    <label class="f" for="pf-first">'.concat(T.first, '</label><input class="in" id="pf-first" name="first" value="').concat(esc(p.first), '" autocomplete="given-name" maxlength="20" data-live>\n    ').concat(errs.first ? '<p class="err">'.concat(T.needFirst, "</p>") : "", '\n    <label class="f" for="pf-nick">').concat(T.nick, '</label><input class="in" id="pf-nick" name="nick" value="').concat(esc(p.nick), '" maxlength="14" placeholder="').concat(S.lang === "fr" ? "BUTEUR_10" : "STRIKER_10", '" data-live>\n    <label class="f" for="pf-club">').concat(T.club, '</label><input class="in" id="pf-club" name="club" value="').concat(esc(p.club), '" maxlength="30" placeholder="FC Dubai Juniors" data-live>\n    ').concat(errs.club ? '<p class="err">'.concat(T.needClub, "</p>") : "", '\n    <label class="f">').concat(T.pos, '</label><div class="chips" role="group">').concat(Object.entries(T.posL).map(([k, v]) => '<button type="button" class="chip" data-a="pf" data-k="pos" data-v="'.concat(k, '" aria-pressed="').concat(p.pos === k, '">').concat(v, "</button>")).join(""), '</div>\n    <div class="row2"><div><label class="f">').concat(T.foot, '</label><div class="chips">').concat(Object.entries(T.footL).map(([k, v]) => '<button type="button" class="chip" data-a="pf" data-k="foot" data-v="'.concat(k, '" aria-pressed="').concat(p.foot === k, '">').concat(v, "</button>")).join(""), '</div></div>\n    <div><label class="f" for="pf-num">').concat(T.num, '</label><input class="in" id="pf-num" name="num" value="').concat(esc(p.num), '" inputmode="numeric" maxlength="2" placeholder="9" data-live></div></div>\n    <label class="f">').concat(T.cat, '</label><div class="chips">').concat(["U9", "U11", "U13", "U15", "U17"].map((c) => '<button type="button" class="chip" data-a="pf" data-k="cat" data-v="'.concat(c, '" aria-pressed="').concat(p.cat === c, '">').concat(c, "</button>")).join(""), "</div>\n    <h2>").concat(T.preview, '</h2><div id="pv">').concat(cardHTML2(Object.assign({}, p, { first: p.first || "\u2026" }), S.stats), '</div>\n    <div style="height:14px"></div><button class="btn" type="submit">').concat(edit ? T.save : T.create, "</button>\n  </form>");
+  }, vWelcome2 = function() {
+    const T = t();
+    return "<h1>".concat(T.welcome, '</h1><p class="sub">').concat(T.welcomeSub, "</p>").concat(profileForm2(false), '<p class="note" style="margin-top:14px">').concat(T.demo, "</p>");
+  }, vCard2 = function() {
+    const T = t();
+    return "<h1>".concat(T.tabs[0], "</h1>").concat(cardHTML2(S.profile, S.stats), '\n  <div style="display:flex;gap:8px;margin-top:10px"><button class="btn alt sm" data-a="editProfile">').concat(T.edit, '</button></div>\n  <button class="item" data-a="role" data-v="parent" style="margin-top:12px;border:2px solid var(--act);background:var(--tpale)"><span class="ic" style="background:var(--act);color:#fff">').concat(T.roles.parent.slice(0, 3).toUpperCase(), '</span><span class="t"><b>').concat(T.parentCta, "</b><span>").concat(T.parentCtaSub, '</span></span><span class="go">\u203A</span></button>\n  <h2>').concat(T.howUp, "</h2>\n  ").concat(T.howUpT.map(([n, d], i) => '<button class="item" data-a="tab" data-v="'.concat(["tests", "goals", "play"][i], '"><span class="ic" style="background:').concat(["#e8e7fd", "#e7f6ee", "#fff5e0"][i], ";color:").concat(["#3b37e8", "#167a4a", "#a35c00"][i], '">').concat(ICONS[[1, 3, 4][i]].replace("<svg", '<svg width="22" height="22"'), '</span><span class="t"><b>').concat(n, "</b><span>").concat(d, '</span></span><span class="go">').concat(T.go, " \u203A</span></button>")).join(""), "\n  ").concat(vReviews2(), '\n  <p class="note" style="margin-top:18px">').concat(T.demo, ' <button class="chip" data-a="askReset" style="min-height:32px">').concat(T.reset, "</button></p>");
+  }, vTests2 = function() {
+    const T = t();
+    return "<h1>".concat(T.testsT, '</h1><p class="sub">').concat(T.testsSub, "</p>\n  ").concat(KEYS.map((k) => {
+      const [n, tag] = T.TESTS[k], r = S.rec[k];
+      return '<button class="item" data-a="test" data-k="'.concat(k, '"><span class="ic" style="background:var(--pale);color:var(--act)">').concat(T.statC[k], '</span><span class="t"><b>').concat(n, "</b><span>").concat(T.rec, " : ").concat(r != null ? esc(TESTS[k].big(r)) : T.none, " \xB7 ").concat(T.statC[k], " ").concat(S.stats[k], "</span><span>").concat(tag, '</span></span><span class="go">').concat(T.begin, " \u203A</span></button>");
+    }).join(""));
+  }, openTest2 = function(k) {
+    stopRun2();
+    const T = t(), [n, tag, how] = T.TESTS[k], m = TESTS[k].mode;
+    RUN = { k, v: 0, res: [], phase: "ready" };
+    sheet2('<button class="close" data-a="closeSheet" aria-label="Fermer">\u2715</button><div class="tag act">'.concat(T.statC[k], " \xB7 ").concat(T.statN[k], '</div><h1 style="margin-top:8px">').concat(n, '</h1><p class="note">').concat(tag, "</p><p>").concat(how, '</p>\n  <div class="big" id="tv" aria-live="polite">').concat(m === "chrono" ? fmt(0, 2) + " s" : m === "tally" ? "0/10" : m === "beep" ? T.level + " 1" : "0", '</div>\n  <p class="note" id="tm" style="text-align:center;min-height:20px"></p><div id="tc"><button class="btn" data-a="tGo">').concat(m === "count" || m === "tally" ? T.begin : T.start, "</button></div>"));
+  }, stopRun2 = function() {
+    if (RUN) {
+      cancelAnimationFrame(RUN.raf);
+      clearInterval(RUN.iv);
+    }
+  }, tGo2 = function() {
+    const T = t(), m = TESTS[RUN.k].mode, tc = $("tc"), tm = $("tm"), tv = $("tv");
+    if (m === "chrono") {
+      RUN.t0 = performance.now();
+      tm.textContent = T.chronoOn;
+      tc.innerHTML = '<button class="btn" data-a="tStop" style="min-height:72px;font-size:22px">'.concat(T.stop, "</button>");
+      const tick = (now) => {
+        if (!RUN) return;
+        tv.textContent = fmt((now - RUN.t0) / 1e3, 2) + " s";
+        RUN.raf = requestAnimationFrame(tick);
+      };
+      RUN.raf = requestAnimationFrame(tick);
+    } else if (m === "count") {
+      tc.innerHTML = '<button class="btn" data-a="tPlus" style="min-height:90px;font-size:24px">'.concat(T.plus, '</button><div style="height:8px"></div><div class="row2"><button class="btn alt" data-a="tMinus">').concat(T.minus, '</button><button class="btn alt" data-a="tEnd">').concat(T.fell, "</button></div>");
+    } else if (m === "tally") {
+      tm.textContent = T.try + " 1 " + T.of + " 10";
+      tc.innerHTML = '<div class="dots" id="td">'.concat("<i></i>".repeat(10), '</div><div class="row2"><button class="btn" data-a="tYes">').concat(T.yes, '</button><button class="btn alt" data-a="tNo">').concat(T.no, "</button></div>");
+    } else {
+      RUN.v = 1;
+      let b = 0;
+      tc.innerHTML = '<button class="btn alt" data-a="tEnd">'.concat(T.stopB, "</button>");
+      RUN.iv = setInterval(() => {
+        b++;
+        if (b % 5 === 0) {
+          RUN.v++;
+          tv.textContent = T.level + " " + RUN.v;
+          tm.textContent = "BIP !";
+          setTimeout(() => {
+            if ($("tm")) $("tm").textContent = "";
+          }, 400);
+        }
+      }, 700);
+    }
+  }, tTally2 = function(ok) {
+    const T = t();
+    RUN.res.push(ok);
+    if (ok) RUN.v++;
+    const d = $("td");
+    if (d) d.children[RUN.res.length - 1].className = ok ? "y" : "n";
+    $("tv").textContent = RUN.v + "/10";
+    if (RUN.res.length >= 10) return tResult2(RUN.v);
+    $("tm").textContent = T.try + " " + (RUN.res.length + 1) + " " + T.of + " 10";
+  }, tResult2 = function(v) {
+    stopRun2();
+    const T = t(), k = RUN.k, def = TESTS[k];
+    if (def.min && v < def.min) {
+      sheet2('<button class="close" data-a="closeSheet" aria-label="\u2715">\u2715</button><h1>'.concat(esc(def.big(v)), '</h1><p class="err">').concat(T.tooFast, '</p><div style="height:10px"></div><button class="btn" data-a="test" data-k="').concat(k, '">').concat(T.again, "</button>"));
+      return;
+    }
+    RUN.v = v;
+    RUN.phase = "done";
+    const st = Math.max(40, Math.min(99, Math.round(def.stat(v)))), old = S.stats[k], rec = S.rec[k];
+    const better = rec == null || def.better(v, rec);
+    sheet2('<button class="close" data-a="closeSheet" aria-label="\u2715">\u2715</button><div class="tag act">'.concat(T.TESTS[k][0], '</div>\n  <div class="big">').concat(esc(def.big(v)), '</div>\n  <p style="text-align:center">').concat(better ? '<span class="tag ok">'.concat(T.better, "</span> ").concat(T.newStat, " ").concat(T.statC[k], " : <b>").concat(old, " \u2192 ").concat(Math.max(old, st), "</b>") : T.notBetter, '</p>\n  <form data-f="witness" novalidate><label class="f" for="wit">').concat(T.witness, '</label><input class="in" id="wit" name="w" placeholder="').concat(T.witnessPh, '" maxlength="20" autocomplete="off">\n  <p class="err" id="werr" hidden>').concat(T.needWitness, '</p><div style="height:12px"></div>\n  <button class="btn" type="submit">').concat(T.validate, '</button></form><div style="height:8px"></div>\n  <div class="row2"><button class="btn alt" data-a="test" data-k="').concat(k, '">').concat(T.again, '</button><button class="btn alt" data-a="closeSheet">').concat(T.keep, "</button></div>"));
+  }, validateTest2 = function(w) {
+    const T = t(), k = RUN.k, def = TESTS[k], v = RUN.v;
+    const st = Math.max(40, Math.min(99, Math.round(def.stat(v)))), old = S.stats[k];
+    if (S.rec[k] == null || def.better(v, S.rec[k])) S.rec[k] = v;
+    if (st > old) {
+      if (!S.hist.length) S.hist.push({ at: Date.now(), ovr: ovr() });
+      S.stats[k] = st;
+      pushHist2();
+      window.__up = { [k]: 1 };
+      setTimeout(() => {
+        window.__up = {};
+      }, 4e3);
+    }
+    save();
+    closeSheet2();
+    S.tab = "card";
+    render2();
+    toast2(st > old ? T.statusUp(T.statC[k], old, st) + " \xB7 \u2713 " + w : T.saved + " \u2713 " + w);
+  }, vCircle2 = function() {
+    const T = t(), c = circle();
+    if (!c || S.newCircle) return "<h1>".concat(T.circleT, '</h1><p class="sub">').concat(T.circleSub, "</p>").concat(circleForm2());
+    return "<h1>".concat(T.circleT, '</h1>\n  <div class="chips" style="margin-bottom:6px">').concat(S.circles.map((x) => '<button class="chip" data-a="pickCircle" data-v="'.concat(x.id, '" aria-pressed="').concat(x.id === c.id, '">').concat(esc(x.name), "</button>")).join(""), '<button class="chip" data-a="newCircle">+ ').concat(T.newCircle, '</button></div>\n  <p class="note">').concat(c.members.length + 1, " ").concat(T.members, " \xB7 ").concat([me(), ...c.members].map(esc).join(", "), '</p>\n  <form data-f="invite" class="send" novalidate><label class="sr" for="inv">').concat(T.invitePh, '</label><input class="in" id="inv" name="n" placeholder="').concat(T.invitePh, '" maxlength="20"><button class="btn sm" type="submit">').concat(T.invite, '</button></form>\n  <div class="seg" role="tablist">').concat([["chat", T.sChat], ["match", T.sMatch], ["tactic", T.sTactic], ["goals", T.sGoals]].map(([k, v]) => '<button role="tab" data-a="sub" data-v="'.concat(k, '" aria-pressed="').concat(S.sub === k, '" aria-selected="').concat(S.sub === k, '">').concat(v, "</button>")).join(""), "</div>\n  ").concat(S.sub === "match" ? vMatch2(c) : S.sub === "tactic" ? vTactic2(c) : S.sub === "goals" ? vCircleGoals2(c) : vChat2(c));
+  }, circleForm2 = function() {
+    const T = t();
+    return '<form data-f="circle" class="box" novalidate><label class="f" for="cn" style="margin-top:0">'.concat(T.cName, '</label><p class="note" style="margin:-2px 0 6px">').concat(T.cNameHelp, '</p><input class="in" id="cn" name="name" placeholder="').concat(T.cNamePh, '" maxlength="30">\n  ').concat(errs.cname ? '<p class="err">'.concat(T.needCName, "</p>") : "", '\n  <label class="f" for="cf">').concat(T.cFriends, '</label><p class="note" style="margin:-2px 0 6px">').concat(T.cFriendsHelp, '</p><input class="in" id="cf" name="friends" placeholder="').concat(T.cFriendsPh, '">\n  ').concat(errs.cfriend ? '<p class="err">'.concat(T.needFriend, "</p>") : "", '\n  <div style="height:14px"></div><button class="btn" type="submit">').concat(T.newCircle, "</button>\n  ").concat(S.circles.length ? '<div style="height:8px"></div><button class="btn alt" type="button" data-a="cancelCircle">'.concat(T.cancel, "</button>") : "", "</form>");
+  }, vChat2 = function(c) {
+    const T = t(), list = c.msgs[S.salon] || [];
+    return '<div class="chips" style="margin-bottom:10px">'.concat(Object.entries(T.salons).map(([k, v]) => '<button class="chip" data-a="salon" data-v="'.concat(k, '" aria-pressed="').concat(S.salon === k, '">').concat(v, "</button>")).join(""), '</div>\n  <div class="box"><div class="msgs" id="msgs">').concat(list.length ? list.map((m) => '<div class="msg '.concat(m.by === me() ? "me" : "", '"><span class="av">').concat(ini(m.by), "</span><div><b>").concat(esc(m.by === me() ? S.profile.nick || m.by : m.by), "</b><time>").concat(hhmm(m.at), "</time><p>").concat(esc(m.text), "</p></div></div>")).join("") : '<p class="note">'.concat(T.noMsg, "</p>"), '</div></div>\n  <div class="chips" style="margin-top:10px">').concat(T.quick.map((q) => '<button class="chip" data-a="quick" data-v="'.concat(esc(q), '">').concat(esc(q), "</button>")).join(""), '</div>\n  <form data-f="msg" class="send" novalidate><label class="sr" for="mt">').concat(T.write, " ").concat(T.salons[S.salon], '</label><input class="in" id="mt" name="m" maxlength="140" placeholder="').concat(T.write, " ").concat(T.salons[S.salon], '\u2026" autocomplete="off"><button class="btn sm" type="submit">').concat(T.sendB, '</button></form>\n  <p class="note" style="text-align:center">').concat(T.privacy, "</p>");
+  }, leading2 = function(c) {
+    return [...c.match.props].sort((a, b) => b.votes.length - a.votes.length || a.when.localeCompare(b.when))[0];
+  }, myTeam2 = function(c) {
+    return c.match.teams.bleus.includes(me()) ? "bleus" : c.match.teams.blancs.includes(me()) ? "blancs" : null;
+  }, vMatch2 = function(c) {
+    const T = t(), L = leading2(c), mt = myTeam2(c);
+    const min = new Date(Date.now() + 36e5);
+    min.setMinutes(0, 0, 0);
+    const minS = new Date(min.getTime() - min.getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+    return '<h2 style="margin-top:4px">'.concat(T.propT, "</h2>\n  ").concat(c.match.props.length ? c.match.props.map((p) => {
+      const mine = p.votes.includes(me());
+      return '<button class="prop" data-a="voteProp" data-v="'.concat(p.id, '" aria-pressed="').concat(mine, '"><span class="t"><b>').concat(esc(p.pitch), "</b><span>").concat(esc(whenTxt(p.when)), "</span><span>").concat(T.by, " ").concat(p.by === me() ? T.you : esc(p.by), '</span></span><span class="v">').concat(L && L.id === p.id && p.votes.length ? '<span class="lead">'.concat(T.leading.toUpperCase(), "</span>") : "").concat(p.votes.length, " ").concat(p.votes.length > 1 ? T.votes : T.vote, "</span></button>");
+    }).join("") : '<p class="note">'.concat(T.noProp, "</p>"), '\n  <details class="box" id="propbox" style="margin-top:10px" ').concat(form.propOpen || errs.pitch || errs.when || errs.dup ? "open" : "", '><summary style="cursor:pointer;font-weight:700;color:var(--act);min-height:28px">').concat(T.propose, '</summary>\n  <form data-f="prop" novalidate><label class="f">').concat(T.pitch, '</label><div class="chips">').concat(PITCHES.map(([n, z]) => '<button type="button" class="chip" data-a="pickPitch" data-v="'.concat(esc(n), '" aria-pressed="').concat(form.pitch === n, '">').concat(esc(n), "</button>")).join(""), "</div>\n  ").concat(errs.pitch ? '<p class="err">'.concat(T.needPitch, "</p>") : "", '\n  <label class="f" for="pw">').concat(T.when, '</label><input class="in" type="datetime-local" id="pw" name="when" min="').concat(minS, '" step="900" value="').concat(esc(form.when || ""), '">\n  ').concat(errs.when ? '<p class="err">'.concat(T.needWhen, "</p>") : "").concat(errs.dup ? '<p class="err">'.concat(T.already, "</p>") : "", '\n  <div style="height:12px"></div><button class="btn" type="submit">').concat(T.proposeB, '</button></form></details>\n  <p class="note">').concat(T.propNote, "</p>\n  <h2>").concat(T.teamsT, '</h2><div class="teams">').concat(["bleus", "blancs"].map((tm) => {
+      const l = c.match.teams[tm], mine = mt === tm, full = l.length >= 5;
+      return '<div class="team '.concat(mine ? "mine" : "", '"><b style="color:var(--encre)">').concat(tm === "bleus" ? "\u{1F535}" : "\u26AA", " ").concat(T[tm], '</b> <span class="note">').concat(l.length, "/5</span>\n    <ul>").concat(Array.from({ length: 5 }, (_, i) => l[i] ? '<li class="'.concat(l[i] === me() ? "me" : "", '">').concat(esc(l[i] === me() ? S.profile.nick || me() : l[i]), "</li>") : '<li class="free">'.concat(T.free, "</li>")).join(""), "</ul>\n    ").concat(mine ? '<button class="btn alt sm" style="width:100%" data-a="leaveTeam">'.concat(T.leave, "</button>") : '<button class="btn sm" style="width:100%" data-a="joinTeam" data-v="'.concat(tm, '" ').concat(full ? "disabled" : "", ">").concat(full ? T.full : T.join, "</button>"), "\n    ").concat(!full ? '<select class="in" style="height:38px;margin-top:6px;font-size:13px" data-a="placeFriend" data-v="'.concat(tm, '" aria-label="').concat(T.addFriend, " (").concat(T[tm], ')"><option value="">').concat(T.addFriend, "\u2026</option>").concat(c.members.filter((m) => !c.match.teams.bleus.includes(m) && !c.match.teams.blancs.includes(m)).map((m) => "<option>".concat(esc(m), "</option>")).join(""), "</select>") : "", "</div>");
+    }).join(""), "</div>");
+  }, vTactic2 = function(c) {
+    const T = t(), tm = myTeam2(c);
+    if (!tm) return '<div class="box"><p>'.concat(T.tacJoin, '</p><button class="btn" data-a="sub" data-v="match">').concat(T.sMatch, " \u203A</button></div>");
+    const l = c.match.teams[tm], pos = c.match.pos[tm] || {};
+    const spots = l.map((n, i) => {
+      const d = FORMS.losange[i % 5];
+      return { n, x: pos[n] ? pos[n][0] : d[0], y: pos[n] ? pos[n][1] : d[1] };
+    });
+    return '<h2 style="margin-top:4px">'.concat(T.tacT, " ").concat(T[tm], '</h2><p class="note">').concat(T.tacPick, '</p>\n  <div class="chips" style="margin-bottom:10px">').concat(Object.entries(T.FORM).map(([k, v]) => '<button class="chip" data-a="form" data-v="'.concat(k, '">').concat(v, "</button>")).join(""), '</div>\n  <div class="pitch" id="pitch" data-team="').concat(tm, '" role="group" aria-label="').concat(T.attack, '">\n  <svg viewBox="0 0 200 300" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5" aria-hidden="true"><rect x="8" y="8" width="184" height="284" rx="4"/><line x1="8" y1="150" x2="192" y2="150"/><circle cx="100" cy="150" r="26"/><path d="M60 8v34a40 40 0 0 0 80 0V8M60 292v-34a40 40 0 0 1 80 0v34"/><text x="100" y="24" fill="rgba(255,255,255,.55)" stroke="none" font-size="8" font-weight="700" text-anchor="middle" font-family="Inter">').concat(T.attack.toUpperCase(), "</text></svg>\n  ").concat(spots.map((s) => '<button class="tok '.concat(tm === "bleus" ? "b" : "w", " ").concat(s.n === me() ? "me" : "", '" data-n="').concat(esc(s.n), '" style="left:').concat(s.x, "%;top:").concat(s.y, '%" aria-label="').concat(esc(s.n), '"><span>').concat(ini(s.n === me() ? S.profile.nick || s.n : s.n), "</span><span>").concat(esc(s.n === me() ? T.you : s.n), "</span></button>")).join(""), '\n  </div><div style="height:10px"></div><button class="btn" data-a="saveTactic" id="tsave">').concat(T.tacSave, "</button>");
+  }, goalCard2 = function(g, withDel) {
+    const T = t(), c = S.circles.find((x) => x.id === g.circle);
+    return '<div class="goal"><div class="h"><b>'.concat(esc(S.profile.nick || me()), " \xB7 ").concat(esc(g.min)).concat(T.min, '</b><span class="note">').concat(esc(g.vs || ""), "</span></div>\n  ").concat(urls[g.id] ? '<video src="'.concat(urls[g.id], '" controls playsinline preload="metadata"></video>') : '<p class="note">\u{1F3AC} '.concat(T.videoGone, "</p>"), '\n  <p class="note" style="margin:8px 0 0">').concat(esc(T.TECH[g.tech] || "")).concat(g.assist ? " \xB7 " + T.assist + " : " + esc(g.assist) : "").concat(c ? " \xB7 " + esc(c.name) : "", "</p>\n  ").concat(g.status === "wait" ? '<span class="tag al">'.concat(T.waitParent, "</span>") : g.status === "no" ? '<span class="tag" style="background:#fde8e7;color:var(--ref)">'.concat(T.refused, "</span>") : "", "\n  ").concat(withDel ? '<button class="chip" style="margin-top:8px;min-height:32px" data-a="delGoal" data-v="'.concat(g.id, '">').concat(T.del, "</button>") : "", "</div>");
+  }, vCircleGoals2 = function(c) {
+    const T = t(), l = S.goals.filter((g) => g.circle === c.id && (g.status || "ok") === "ok");
+    return l.length ? l.map((g) => goalCard2(g)).join("") : '<p class="note">'.concat(T.noCircleGoal, '</p><button class="btn" data-a="tab" data-v="goals">').concat(T.addGoal, "</button>");
+  }, vGoals2 = function() {
+    const T = t(), c = circle(), f = form.goal || (form.goal = { tech: "pd", min: "", vs: "", assist: "", circle: c ? c.id : "" });
+    return "<h1>".concat(T.goalsT, '</h1><p class="sub">').concat(T.goalsSub, '</p>\n  <form data-f="goal" class="box" novalidate>\n    <label class="f" style="margin-top:0">').concat(T.video, '</label>\n    <label class="drop" for="gv">').concat(form.videoURL ? '<video src="'.concat(form.videoURL, '" controls playsinline></video>') : "<b>".concat(T.pickVideo, '</b><span class="note">').concat(T.videoHelp, "</span>"), '</label>\n    <input class="sr" type="file" id="gv" accept="video/mp4,video/quicktime,video/webm,video/*">\n    ').concat(errs.video ? '<p class="err">'.concat(errs.video, "</p>") : "", '\n    <label class="f">').concat(T.tech, '</label><div class="chips">').concat(Object.entries(T.TECH).map(([k, v]) => '<button type="button" class="chip" data-a="gf" data-k="tech" data-v="'.concat(k, '" aria-pressed="').concat(f.tech === k, '">').concat(v, "</button>")).join(""), '</div>\n    <div class="row2"><div><label class="f" for="gvs">').concat(T.vs, '</label><input class="in" id="gvs" name="vs" value="').concat(esc(f.vs), '" placeholder="').concat(T.vsPh, '" maxlength="40"></div>\n    <div><label class="f" for="gmin">').concat(T.minute, '</label><input class="in" id="gmin" name="min" value="').concat(esc(f.min), '" inputmode="numeric" maxlength="3" placeholder="12"></div></div>\n    ').concat(S.circles.length ? '<label class="f">'.concat(T.shareIn, '</label><div class="chips">').concat(S.circles.map((x) => '<button type="button" class="chip" data-a="gf" data-k="circle" data-v="'.concat(x.id, '" aria-pressed="').concat(f.circle === x.id, '">').concat(esc(x.name), "</button>")).join(""), '</div>\n    <label class="f">').concat(T.assist, '</label><div class="chips"><button type="button" class="chip" data-a="gf" data-k="assist" data-v="" aria-pressed="').concat(!f.assist, '">').concat(T.noAssist, "</button>").concat(((S.circles.find((x) => x.id === f.circle) || {}).members || []).map((m) => '<button type="button" class="chip" data-a="gf" data-k="assist" data-v="'.concat(esc(m), '" aria-pressed="').concat(f.assist === m, '">').concat(esc(m), "</button>")).join(""), "</div>") : "", '\n    <div style="height:14px"></div><button class="btn" type="submit">').concat(T.publish, "</button>\n  </form>\n  <h2>").concat(T.goalsT, " \xB7 ").concat(S.goals.length, "</h2>").concat(S.goals.length ? S.goals.map((g) => goalCard2(g, true)).join("") : '<p class="note">'.concat(T.noGoal, "</p>"));
+  }, vPlay2 = function() {
+    const T = t(), p = S.profile, c = circle();
+    const q = new URLSearchParams({ lang: S.lang, name: (p.nick || p.first).toUpperCase(), tir: S.stats.TIR, tec: S.stats.TEC, ovr: ovr(), pos: p.pos, friend: c && c.members[0] ? c.members[0] : "Yanis", circle: c ? c.name : "Les Lions U13" });
+    return "<h1>".concat(T.playT, '</h1><p class="sub">').concat(T.playSub).concat(S.best ? ' <span class="tag act">'.concat(T.best, " : ").concat(S.best, " ").concat(T.pts, "</span>") : "", '</p>\n  <div class="game"><iframe src="jeu.html?').concat(q, '" title="').concat(T.playT, '"></iframe></div>');
+  }, reviewCard2 = function(r) {
+    const T = t();
+    return '<div class="box"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div><b style="color:var(--encre)">'.concat(esc(r.vs), '</b><div class="note">').concat(T.by2, " ").concat(esc(r.coach), " \xB7 ").concat(new Date(r.at).toLocaleDateString(S.lang), '</div></div><span class="ovr" style="width:58px;height:58px"><b style="font-size:24px">').concat(nfmt(r.note), '</b><small>/10</small></span></div>\n  <div class="row2" style="margin-top:10px">').concat(T.CRIT.map((c, i) => '<div class="note">'.concat(c, ' <b style="color:var(--or);letter-spacing:1px">').concat("\u2605".repeat(r.crit[i]), '<span style="color:var(--tf)">').concat("\u2605".repeat(5 - r.crit[i]), "</span></b></div>")).join(""), "</div>\n  ").concat(r.tips.length || r.comment ? '<p style="margin:10px 0 0;font-style:italic">\xAB '.concat(esc([r.tips.map((i) => T.TIPS[i]).join(", "), r.comment].filter(Boolean).join(". ")), " \xBB</p>") : "", "</div>");
+  }, vReviews2 = function() {
+    const T = t();
+    return "<h2>".concat(T.revT, "</h2>").concat(S.reviews.length ? S.reviews.map(reviewCard2).join("") : '<p class="note">'.concat(T.revNone, " ").concat(T.revAsk, "</p>"));
+  }, vParent2 = function() {
+    const T = t();
+    if (!S.profile) return "<h1>".concat(T.pT, '</h1><div class="box"><p>').concat(T.pNoChild, '</p><button class="btn" data-a="role" data-v="player">').concat(T.pGoChild, "</button></div>");
+    const p = S.profile, h = S.hist.length ? S.hist : [{ at: Date.now(), ovr: ovr() }], first = h[0].ovr, mx = Math.max(...h.map((x) => x.ovr), first + 1), mn = Math.min(...h.map((x) => x.ovr)) - 2;
+    const pend = S.goals.filter((g) => g.status === "wait");
+    const plan = T.PLANS.find((x) => x.id === S.plan);
+    return "<h1>".concat(T.pT, '</h1><p class="sub">').concat(T.pSub, '</p>\n  <div class="box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px"><div><div class="note">').concat(T.plan, '</div><b style="color:var(--encre)">').concat(plan.n, '</b> <span class="note">').concat(S.billing === "y" ? plan.y : plan.m, '</span></div><button class="btn sm" data-a="goPlans">').concat(T.seePlans.split(" (")[0], " \u203A</button></div>\n  ").concat(cardHTML2(p, S.stats), "\n  <h2>").concat(T.pProg, '</h2><div class="box"><div style="display:flex;align-items:flex-end;gap:4px;height:90px">').concat(h.slice(-12).map((x) => '<div title="'.concat(x.ovr, '" style="flex:1;background:var(--act);border-radius:4px 4px 0 0;height:').concat(Math.max(8, (x.ovr - mn) / (mx - mn) * 100), '%"></div>')).join(""), '</div>\n  <div style="display:flex;justify-content:space-between" class="note"><span>').concat(first, " ").concat(T.pStart, '</span><b style="color:var(--act)">').concat(ovr(), " ").concat(T.pNow, '</b></div>\n  <p class="note" style="margin:8px 0 0">').concat(Object.keys(S.rec).length, " ").concat(T.pTests, " \xB7 ").concat(S.goals.filter((g) => g.status !== "no").length, " ").concat(T.pGoals).concat(Object.keys(S.rec).length ? " \xB7 " + T.pRecs + " : " + Object.entries(S.rec).map(([k, v]) => T.statC[k] + " " + esc(TESTS[k].big(v))).join(", ") : "", "</p></div>\n  <h2>").concat(T.pValid).concat(pend.length ? ' <span class="tag al">'.concat(pend.length, "</span>") : "", "</h2>\n  ").concat(pend.length ? pend.map((g) => {
+      const c = S.circles.find((x) => x.id === g.circle);
+      return '<div class="goal"><p style="margin:0 0 8px"><b>'.concat(esc(p.first), "</b> ").concat(T.pWaitGoal, " <b>").concat(esc(c ? c.name : "\u2014"), "</b></p>").concat(urls[g.id] ? '<video src="'.concat(urls[g.id], '" controls playsinline preload="metadata"></video>') : "", '<p class="note">').concat(esc(T.TECH[g.tech]), ", ").concat(esc(g.min)).concat(T.min).concat(g.vs ? " \xB7 " + esc(g.vs) : "", '</p><div class="row2"><button class="btn alt sm" style="width:100%" data-a="refuseGoal" data-v="').concat(g.id, '">').concat(T.pRefuse, '</button><button class="btn sm" style="width:100%" data-a="approveGoal" data-v="').concat(g.id, '">').concat(T.pShare, "</button></div></div>");
+    }).join("") : '<p class="note">'.concat(T.pNothing, "</p>"), "\n  <h2>").concat(T.pSettings, '</h2><div class="box">\n  ').concat([["approveVideos", T.setVideos], ["openMatches", T.setOpen]].map(([k, v]) => '<label style="display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer"><input type="checkbox" data-a="setting" data-v="'.concat(k, '" ').concat(S.settings[k] ? "checked" : "", ' style="width:22px;height:22px;accent-color:var(--act)"><span>').concat(v, "</span></label>")).join(""), "</div>\n  <h2>").concat(T.pCircles, "</h2>").concat(S.circles.length ? S.circles.map((c) => '<div class="box"><b style="color:var(--encre)">'.concat(esc(c.name), '</b><div class="note">').concat(c.members.length + 1, " ").concat(T.members, " \xB7 ").concat([p.first, ...c.members].map(esc).join(", "), '</div>\n    <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;color:var(--act);min-height:32px">').concat(T.pRead, '</summary><p class="note">').concat(T.pReadOnly, '</p><div class="msgs">').concat([...c.msgs.gen, ...c.msgs.match].sort((a, b) => a.at - b.at).slice(-30).map((m) => '<div class="msg"><span class="av">'.concat(ini(m.by), "</span><div><b>").concat(esc(m.by), "</b><time>").concat(hhmm(m.at), "</time><p>").concat(esc(m.text), "</p></div></div>")).join("") || '<p class="note">'.concat(T.noMsg, "</p>"), "</div></details></div>")).join("") : '<p class="note">'.concat(T.pNoCircle, "</p>"), "\n  <h2>").concat(T.pCoach, '</h2><div class="box"><p class="note" style="margin-top:0">').concat(T.pCoachSub, "</p>\n  ").concat(S.coachReqs.filter((r) => !r.done).map((r) => '<div style="background:var(--tpale);border:1px solid var(--pale);border-radius:10px;padding:10px;margin-bottom:10px"><div class="note">'.concat(T.pLinkReady, '</div><b style="word-break:break-all;color:var(--act)">macartefoot.app/noter/').concat(esc(r.code), '</b><div class="note">').concat(esc(r.vs), ' \xB7 <span class="tag al">').concat(T.pWaiting, '</span></div><div style="height:8px"></div><button class="btn sm" data-a="openCoach">').concat(T.pOpenCoach, " \u203A</button></div>")).join(""), '\n  <form data-f="coachReq" novalidate><label class="f" for="cvs" style="margin-top:0">').concat(T.pVs, '</label><input class="in" id="cvs" name="vs" placeholder="').concat(T.pVsPh, '" maxlength="40">\n  ').concat(errs.cvs ? '<p class="err">'.concat(errs.cvs, "</p>") : "", '<div style="height:10px"></div><button class="btn" type="submit">').concat(T.pCreateLink, "</button></form></div>\n  ").concat(S.reviews.length ? vReviews2() : "", '\n  <h2 id="plans">').concat(T.pPlans, '</h2><div class="seg" role="group">').concat([["m", T.monthly], ["y", T.yearly]].map(([k, v]) => '<button data-a="billing" data-v="'.concat(k, '" aria-pressed="').concat(S.billing === k, '">').concat(v, "</button>")).join(""), "</div>\n  ").concat(T.PLANS.map((pl) => '<div class="box" style="'.concat(S.plan === pl.id ? "border:2px solid var(--act)" : "", '"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b style="color:var(--encre);font-size:17px">').concat(pl.n, '</b><b style="color:var(--act)">').concat(S.billing === "y" ? pl.y : pl.m, '</b></div><div class="note">').concat(pl.s, '</div>\n    <ul style="margin:8px 0;padding-left:18px">').concat(pl.f.map((x) => "<li>".concat(x, "</li>")).join(""), "</ul>\n    ").concat(S.plan === pl.id ? '<span class="tag ok">\u2713 '.concat(T.current, "</span>") : '<button class="btn sm" data-a="pickPlan" data-v="'.concat(pl.id, '">').concat(T.choose, " ").concat(pl.n, "</button>"), "</div>")).join(""), '\n  <p class="note">').concat(T.payNote, "</p>");
+  }, vCoach2 = function() {
+    const T = t(), r = S.coachReqs.find((x) => !x.done);
+    if (!S.profile || !r) return "<h1>".concat(T.cT, '</h1><div class="box" style="background:var(--alf);border-color:#f3d9a6;margin-bottom:10px"><p style="margin:0">').concat(T.cWho, '</p></div><div class="box"><p>').concat(T.cNone, '</p><button class="btn" data-a="role" data-v="parent">').concat(T.cGoParent, "</button></div>").concat(S.reviews.length ? vReviews2() : "");
+    const f = form.coach || (form.coach = { note: 7, crit: [3, 3, 3, 3], tips: [], comment: "", name: "" });
+    return '<div class="box" style="background:var(--alf);border-color:#f3d9a6;margin-bottom:10px"><b style="color:var(--al)">'.concat(T.roles.coach, '</b><p style="margin:4px 0 0">').concat(T.cWho, '</p></div><p class="note" style="background:var(--surf);border:1px solid var(--trait);border-radius:99px;padding:6px 12px;display:inline-block">\u{1F517} macartefoot.app/noter/').concat(esc(r.code), '</p>\n  <p class="note">').concat(T.cFrom, "</p><h1>").concat(T.cT, " : ").concat(esc(S.profile.nick || S.profile.first), '</h1><p class="sub">').concat(esc(r.vs), " \xB7 ").concat(esc(S.profile.club), " \xB7 ").concat(esc(T.posL[S.profile.pos]), '</p>\n  <form data-f="coach" novalidate>\n  <div class="box" style="text-align:center"><b>').concat(T.cNote, '</b><div class="big" id="nv">').concat(nfmt(f.note), '</div><input type="range" id="note" min="4" max="10" step="0.5" value="').concat(f.note, '" style="width:100%;accent-color:var(--act)" aria-label="').concat(T.cNote, '"><div style="display:flex;justify-content:space-between" class="note"><span>4</span><span>10</span></div></div>\n  <h2>').concat(T.cCrit, '</h2><div class="box">').concat(T.CRIT.map((c, i) => '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px"><span>'.concat(c, "</span><span>").concat([1, 2, 3, 4, 5].map((k) => '<button type="button" data-a="star" data-i="'.concat(i, '" data-v="').concat(k, '" aria-label="').concat(c, " ").concat(k, " ").concat(T.cOf, '" style="border:0;background:none;font-size:24px;width:34px;height:40px;color:').concat(k <= f.crit[i] ? "var(--or)" : "var(--tf)", '">\u2605</button>')).join(""), "</span></div>")).join(""), "</div>\n  <h2>").concat(T.cTips, '</h2><div class="chips">').concat(T.TIPS.map((x, i) => '<button type="button" class="chip" data-a="tip" data-v="'.concat(i, '" aria-pressed="').concat(f.tips.includes(i), '">').concat(x, "</button>")).join(""), '</div>\n  <label class="f" for="ccm">').concat(T.cComment, '</label><input class="in" id="ccm" name="comment" value="').concat(esc(f.comment), '" maxlength="140" placeholder="').concat(T.cCommentPh, '">\n  <label class="f" for="ccn">').concat(T.cName, '</label><input class="in" id="ccn" name="name" value="').concat(esc(f.name), '" maxlength="30" placeholder="').concat(T.cNamePh, '">\n  ').concat(errs.cname2 ? '<p class="err">'.concat(T.cNeedName, "</p>") : "", '\n  <div style="height:14px"></div><button class="btn" type="submit">').concat(T.cSend, "</button></form>");
+  }, keepCoachInputs2 = function() {
+    const a = $("ccm"), b = $("ccn");
+    if (form.coach) {
+      if (a) form.coach.comment = a.value;
+      if (b) form.coach.name = b.value;
+    }
+  }, pushHist2 = function() {
+    const o = ovr();
+    if (!S.hist.length || S.hist[S.hist.length - 1].ovr !== o) S.hist.push({ at: Date.now(), ovr: o });
+  }, render2 = function() {
+    const T = t();
+    document.documentElement.lang = S.lang;
+    const view = S.role === "parent" ? vParent2() : S.role === "coach" ? vCoach2() : !S.profile ? vWelcome2() : S.editing ? "<h1>".concat(T.edit, "</h1>").concat(profileForm2(true), '<div style="height:8px"></div><button class="btn alt" data-a="cancelEdit">').concat(T.cancel, "</button>") : { card: vCard2, tests: vTests2, circle: vCircle2, goals: vGoals2, play: vPlay2 }[S.tab]();
+    const keepPlay = S.role === "player" && S.profile && S.tab === "play" && app.querySelector(".game iframe");
+    if (keepPlay && !S.editing && !sheetHTML) return;
+    app.innerHTML = '<div class="stick"><div class="top"><div class="brand"><span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z" fill="#fff"/></svg></span>'.concat(T.brand, "</div>\n    ").concat(S.profile && S.role === "player" ? '<button class="btn sm" data-a="tab" data-v="parent" style="min-height:34px;padding:0 12px">'.concat(PICON.replace("<svg", '<svg width="18" height="18"')).concat(T.tabParent, "</button>") : "", '<div class="lang" role="group" aria-label="Langue / Language">').concat(["fr", "en"].map((l) => '<button lang="'.concat(l, '" data-a="lang" data-v="').concat(l, '" aria-pressed="').concat(S.lang === l, '">').concat(l.toUpperCase(), "</button>")).join(""), '</div></div>\n    <div style="padding:6px 16px 0"><div class="seg roles" role="group" aria-label="R\xF4le" style="margin:0">').concat(["player", "parent", "coach"].map((r) => '<button data-a="role" data-v="'.concat(r, '" aria-pressed="').concat(S.role === r, '">').concat(T.roles[r], "</button>")).join(""), "</div></div></div>\n    <main>").concat(view, "</main>\n    ").concat(S.profile && !S.editing ? '<nav class="tabs" aria-label="Menu">'.concat(TABS.map((k, i) => '<button data-a="tab" data-v="'.concat(k, '" ').concat(S.role === "player" && S.tab === k ? 'aria-current="page"' : "", ">").concat(ICONS[i]).concat(T.tabs[i], "</button>")).join(""), '<button data-a="tab" data-v="parent" ').concat(S.role !== "player" ? 'aria-current="page"' : "", ">").concat(PICON).concat(T.tabParent, "</button></nav>") : "", "\n    ").concat(sheetHTML ? '<div class="sheet" role="dialog" aria-modal="true"><div class="in-s">'.concat(sheetHTML, "</div></div>") : "");
+    const ms = $("msgs");
+    if (ms) ms.scrollTop = ms.scrollHeight;
+    if (S.tab === "circle" && S.sub === "tactic") bindPitch2();
+  }, sheet2 = function(h) {
+    sheetHTML = h;
+    const s = app.querySelector(".sheet .in-s");
+    if (s) s.innerHTML = h;
+    else {
+      app.insertAdjacentHTML("beforeend", '<div class="sheet" role="dialog" aria-modal="true"><div class="in-s">'.concat(h, "</div></div>"));
+    }
+  }, closeSheet2 = function() {
+    stopRun2();
+    RUN = RUN && RUN.phase === "done" ? RUN : null;
+    sheetHTML = "";
+    const s = app.querySelector(".sheet");
+    if (s) s.remove();
+  }, toast2 = function(m) {
+    let el = document.querySelector(".toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.className = "toast";
+      el.setAttribute("role", "status");
+      document.body.appendChild(el);
+    }
+    el.textContent = m;
+    clearTimeout(toastT);
+    toastT = setTimeout(() => el.remove(), 2600);
+  }, go2 = function(tab) {
+    if (tab === "parent") {
+      S.role = "parent";
+      S.editing = false;
+      errs = {};
+      save();
+      app.innerHTML = "";
+      render2();
+      scrollTo(0, 0);
+      return;
+    }
+    S.role = "player";
+    S.tab = tab;
+    S.editing = false;
+    errs = {};
+    save();
+    app.innerHTML = "";
+    render2();
+    scrollTo(0, 0);
+  }, bindPitch2 = function() {
+    const pitch = $("pitch");
+    if (!pitch) return;
+    pitch.querySelectorAll(".tok").forEach((tok) => {
+      tok.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        tok.setPointerCapture(e.pointerId);
+        const mv = (ev) => {
+          const r = pitch.getBoundingClientRect();
+          const x = Math.max(8, Math.min(92, (ev.clientX - r.left) / r.width * 100)), y = Math.max(6, Math.min(94, (ev.clientY - r.top) / r.height * 100));
+          tok.style.left = x + "%";
+          tok.style.top = y + "%";
+          dirtyTactic2();
+        };
+        const up = () => {
+          tok.removeEventListener("pointermove", mv);
+          tok.removeEventListener("pointerup", up);
+        };
+        tok.addEventListener("pointermove", mv);
+        tok.addEventListener("pointerup", up);
+      });
+      tok.addEventListener("keydown", (e) => {
+        const d = { ArrowLeft: [-3, 0], ArrowRight: [3, 0], ArrowUp: [0, -3], ArrowDown: [0, 3] }[e.key];
+        if (!d) return;
+        e.preventDefault();
+        tok.style.left = Math.max(8, Math.min(92, parseFloat(tok.style.left) + d[0])) + "%";
+        tok.style.top = Math.max(6, Math.min(94, parseFloat(tok.style.top) + d[1])) + "%";
+        dirtyTactic2();
+      });
+    });
+  }, dirtyTactic2 = function() {
+    const b = $("tsave");
+    if (b) {
+      b.disabled = false;
+      b.textContent = t().tacSave;
+    }
+  }, friendReply2 = function(c, salon) {
+    if (!c.members.length) return;
+    setTimeout(() => {
+      const T = t(), who = c.members[Math.floor(Math.random() * c.members.length)];
+      c.msgs[salon].push({ by: who, text: T.friendSays[Math.floor(Math.random() * T.friendSays.length)], at: Date.now() });
+      save();
+      if (S.tab === "circle" && S.sub === "chat") render2();
+    }, 1400 + Math.random() * 1200);
+  }, keepGoalInputs2 = function() {
+    const vs = $("gvs"), mn = $("gmin");
+    if (vs) form.goal.vs = vs.value;
+    if (mn) form.goal.min = mn.value;
+  };
+  var db = db2, cardHTML = cardHTML2, profileForm = profileForm2, vWelcome = vWelcome2, vCard = vCard2, vTests = vTests2, openTest = openTest2, stopRun = stopRun2, tGo = tGo2, tTally = tTally2, tResult = tResult2, validateTest = validateTest2, vCircle = vCircle2, circleForm = circleForm2, vChat = vChat2, leading = leading2, myTeam = myTeam2, vMatch = vMatch2, vTactic = vTactic2, goalCard = goalCard2, vCircleGoals = vCircleGoals2, vGoals = vGoals2, vPlay = vPlay2, reviewCard = reviewCard2, vReviews = vReviews2, vParent = vParent2, vCoach = vCoach2, keepCoachInputs = keepCoachInputs2, pushHist = pushHist2, render = render2, sheet = sheet2, closeSheet = closeSheet2, toast = toast2, go = go2, bindPitch = bindPitch2, dirtyTactic = dirtyTactic2, friendReply = friendReply2, keepGoalInputs = keepGoalInputs2;
+  const TX = {
+    fr: {
+      brand: "Ma Carte Foot",
+      tabs: ["Ma carte", "Tests", "Cercle", "Mes buts", "Jouer"],
+      tabParent: "Parents",
+      welcome: "Cr\xE9e ta carte de joueur",
+      welcomeSub: "Ton nom, ton club, ton poste : ta carte, c\u2019est toi. Elle monte quand tu progresses en vrai.",
+      first: "Ton pr\xE9nom",
+      nick: "Ton pseudo (sur la carte)",
+      club: "Ton club",
+      pos: "Ton poste",
+      foot: "Ton pied fort",
+      num: "Ton num\xE9ro",
+      cat: "Ta cat\xE9gorie",
+      posL: { G: "Gardien", DEF: "D\xE9fenseur", MIL: "Milieu", ATT: "Attaquant" },
+      footL: { D: "Droit", G: "Gauche" },
+      create: "Cr\xE9er ma carte",
+      save: "Enregistrer",
+      edit: "Modifier ma carte",
+      needFirst: "\xC9cris ton pr\xE9nom.",
+      needClub: "\xC9cris ton club (ou \xAB Sans club \xBB).",
+      preview: "Aper\xE7u",
+      noClub: "Sans club",
+      statN: { VIT: "Vitesse", TIR: "Tir", AGI: "Agilit\xE9", TEC: "Technique", PAS: "Passes", END: "Endurance" },
+      statC: { VIT: "VIT", TIR: "TIR", AGI: "AGI", TEC: "TEC", PAS: "PAS", END: "END" },
+      goals: "buts",
+      ovr: "NOTE",
+      howUp: "Comment ta carte monte",
+      howUpT: [
+        ["Tests", "De vraies mesures (sprint, jongles, tirs\u2026). Un pote valide, et ta stat monte."],
+        ["Mes buts", "Tu ajoutes la vid\xE9o de ton but, ton cercle la voit."],
+        ["Jouer", "Un mini-jeu pour s\u2019amuser : le coup franc. Tes vraies stats TIR et TEC changent ta frappe."]
+      ],
+      go: "Y aller",
+      testsT: "Tests",
+      testsSub: "Fais le test, l\u2019appli chronom\xE8tre ou compte, un pote valide : ta carte monte.",
+      rec: "Record",
+      none: "aucun",
+      start: "D\xE9marrer",
+      begin: "Commencer",
+      stop: "Stop",
+      plus: "+1 jongle",
+      minus: "\u22121",
+      fell: "Le ballon est tomb\xE9",
+      yes: "R\xE9ussi",
+      no: "Rat\xE9",
+      stopB: "J\u2019arr\xEAte",
+      level: "Palier",
+      chronoOn: "Chrono lanc\xE9 : ton pote appuie sur Stop \xE0 l\u2019arriv\xE9e.",
+      try: "Essai",
+      of: "sur",
+      witness: "Le pote qui valide",
+      witnessPh: "Son pr\xE9nom",
+      validate: "Valider et monter ma carte",
+      keep: "Garder en essai",
+      again: "Recommencer",
+      needWitness: "\xC9cris le pr\xE9nom du pote qui a vu le test.",
+      tooFast: "Temps pas cr\xE9dible : le chrono a s\xFBrement \xE9t\xE9 arr\xEAt\xE9 trop t\xF4t. Recommence.",
+      newStat: "Ta stat",
+      better: "Nouveau record !",
+      notBetter: "Pas mieux que ton record, ta stat ne bouge pas.",
+      TESTS: {
+        VIT: ["Sprint 20 m", "Chrono tenu par un pote", "Deux plots \xE0 20 m. Ton pote lance le chrono \xE0 ton d\xE9part et l\u2019arr\xEAte quand tu passes le 2e plot."],
+        TIR: ["Tirs cadr\xE9s", "Compt\xE9 par un pote", "Place-toi \xE0 16 m du but. 10 tirs. Ton pote note chaque tir cadr\xE9."],
+        AGI: ["Navette 5-10-5", "Chrono tenu par un pote", "Trois plots \xE0 5 m. Ton pote lance le chrono au d\xE9part et l\u2019arr\xEAte quand tu reviens au milieu."],
+        TEC: ["Jongles", "Compt\xE9 par un pote", "Ton pote appuie sur +1 \xE0 chaque jongle. Fini quand le ballon touche le sol."],
+        PAS: ["Passes dans la cible", "Compt\xE9 par un pote", "Deux plots \xE9cart\xE9s d\u20191 m, \xE0 15 m. 10 passes. Ton pote note celles qui passent entre les plots."],
+        END: ["Course navette (bips)", "Bips jou\xE9s par l\u2019appli", "Deux lignes \xE0 20 m. Les paliers vont de plus en plus vite. Arr\xEAte quand tu ne suis plus."]
+      },
+      circleT: "Cercle",
+      circleSub: "Un cercle, c\u2019est ton groupe de potes, comme un groupe WhatsApp pour le foot : vous discutez, vous choisissez le stade et l\u2019heure du match, vous faites les \xE9quipes et la tactique.",
+      newCircle: "Cr\xE9er un cercle",
+      cName: "Le nom de ton groupe",
+      cNameHelp: "Invente un nom pour ton groupe de potes.",
+      cNamePh: "Les Lions du quartier",
+      cFriends: "Les pr\xE9noms de tes potes",
+      cFriendsHelp: "Les copains avec qui tu joues. Mets une virgule entre chaque pr\xE9nom.",
+      cFriendsPh: "Yanis, Sami, Adam",
+      needCName: "Donne un nom au cercle.",
+      needFriend: "Ajoute au moins un pote.",
+      members: "membres",
+      invite: "Inviter",
+      invitePh: "Pr\xE9nom du pote",
+      sChat: "Discussion",
+      sMatch: "Match",
+      sTactic: "Tactique",
+      sGoals: "Buts",
+      salons: { gen: "# g\xE9n\xE9ral", match: "# match" },
+      write: "\xC9cris dans",
+      sendB: "Envoyer",
+      quick: ["Bien jou\xE9 !", "Je suis dispo", "On joue quand ?"],
+      noMsg: "Pas encore de message. Lance la discussion !",
+      privacy: "Pas de messages priv\xE9s. Les parents peuvent lire la discussion.",
+      propT: "O\xF9 et quand ? C\u2019est vous qui choisissez",
+      propose: "+ Proposer un stade et une heure",
+      pitch: "Le stade",
+      when: "Le jour et l\u2019heure",
+      proposeB: "Proposer et voter pour",
+      needPitch: "Choisis un stade.",
+      needWhen: "Choisis un jour et une heure \xE0 venir.",
+      already: "Cette proposition existe d\xE9j\xE0 : vote pour elle.",
+      by: "Propos\xE9 par",
+      you: "toi",
+      vote: "vote",
+      votes: "votes",
+      leading: "En t\xEAte",
+      noProp: "Aucune proposition. Propose le premier stade et l\u2019heure !",
+      propNote: "La proposition la plus vot\xE9e gagne. Celui qui l\u2019a propos\xE9e r\xE9serve le cr\xE9neau gratuit d\u20191 h.",
+      teamsT: "Choisis ton camp",
+      bleus: "Bleus",
+      blancs: "Blancs",
+      join: "Rejoindre",
+      leave: "Quitter",
+      full: "Complet",
+      free: "Place libre",
+      addFriend: "Placer un pote",
+      tacT: "Tactique des",
+      tacPick: "Choisis un sch\xE9ma, puis glisse les joueurs",
+      tacSave: "Enregistrer la tactique",
+      tacSaved: "Tactique enregistr\xE9e",
+      tacJoin: "Choisis d\u2019abord ton camp dans l\u2019onglet Match.",
+      attack: "Attaque",
+      FORM: { losange: "Losange 1-2-1", carre: "Carr\xE9 2-2", pyramide: "Pyramide 2-1-1", attaque: "Attaque 1-1-2" },
+      goalsT: "Mes buts",
+      goalsSub: "Ajoute la vid\xE9o de ton but. Ton cercle la voit dans ses buts.",
+      addGoal: "Ajouter mon but",
+      video: "La vid\xE9o de ton but",
+      pickVideo: "Choisir une vid\xE9o",
+      videoHelp: "MP4, MOV ou WebM, 50 Mo maximum",
+      vs: "Le match",
+      vsPh: "vs FC Les Pins",
+      minute: "La minute",
+      tech: "Comment ?",
+      assist: "La passe d\xE9",
+      noAssist: "Personne",
+      shareIn: "Partager dans le cercle",
+      publish: "Ajouter mon but",
+      needVideo: "Choisis la vid\xE9o de ton but.",
+      tooBig: "La vid\xE9o fait plus de 50 Mo.",
+      TECH: { pd: "Pied droit", pg: "Pied gauche", tete: "De la t\xEAte", cf: "Coup franc" },
+      min: "e min",
+      noGoal: "Pas encore de but. Le premier arrive !",
+      videoGone: "Vid\xE9o pas gard\xE9e sur cet appareil",
+      del: "Supprimer",
+      goalAdded: "But ajout\xE9 ! Ton cercle le voit.",
+      noCircleGoal: "Pas de but dans ce cercle pour l\u2019instant.",
+      playT: "Jouer",
+      playSub: "Le coup franc : tes vraies stats TIR et TEC jouent. Glisse le doigt depuis le ballon.",
+      best: "Ton meilleur score",
+      pts: "points",
+      saved: "Enregistr\xE9",
+      reset: "Tout effacer et recommencer",
+      resetQ: "Tout effacer ? Ta carte, tes cercles et tes buts disparaissent.",
+      resetYes: "Oui, tout effacer",
+      cancel: "Annuler",
+      demo: "D\xE9mo : tout reste dans ce navigateur.",
+      friendSays: ["Grave !", "Je suis chaud \u{1F525}", "Ok pour moi", "On se capte au stade", "Trop fort !"],
+      matchMsg: (p, w) => "Je propose ".concat(p, ", ").concat(w, "."),
+      statusUp: (k, a, b) => "".concat(k, " : ").concat(a, " \u2192 ").concat(b)
+    },
+    en: {
+      brand: "My Football Card",
+      tabs: ["My card", "Tests", "Circle", "My goals", "Play"],
+      tabParent: "Parents",
+      welcome: "Create your player card",
+      welcomeSub: "Your name, your club, your position: your card is you. It goes up when you really improve.",
+      first: "Your first name",
+      nick: "Your nickname (on the card)",
+      club: "Your club",
+      pos: "Your position",
+      foot: "Your strong foot",
+      num: "Your number",
+      cat: "Your age group",
+      posL: { G: "Goalkeeper", DEF: "Defender", MIL: "Midfielder", ATT: "Striker" },
+      footL: { D: "Right", G: "Left" },
+      create: "Create my card",
+      save: "Save",
+      edit: "Edit my card",
+      needFirst: "Write your first name.",
+      needClub: "Write your club (or \u201CNo club\u201D).",
+      preview: "Preview",
+      noClub: "No club",
+      statN: { VIT: "Pace", TIR: "Shooting", AGI: "Agility", TEC: "Technique", PAS: "Passing", END: "Stamina" },
+      statC: { VIT: "PAC", TIR: "SHO", AGI: "AGI", TEC: "TEC", PAS: "PAS", END: "STA" },
+      goals: "goals",
+      ovr: "OVR",
+      howUp: "How your card goes up",
+      howUpT: [
+        ["Tests", "Real measures (sprint, keepy-uppies, shots\u2026). A mate confirms, and your stat goes up."],
+        ["My goals", "Add the video of your goal, your circle sees it."],
+        ["Play", "A mini-game for fun: the free kick. Your real SHO and TEC stats change your shot."]
+      ],
+      go: "Go",
+      testsT: "Tests",
+      testsSub: "Do the test, the app times or counts, a mate confirms: your card goes up.",
+      rec: "Best",
+      none: "none",
+      start: "Start",
+      begin: "Begin",
+      stop: "Stop",
+      plus: "+1 keepy-uppy",
+      minus: "\u22121",
+      fell: "The ball dropped",
+      yes: "Scored",
+      no: "Missed",
+      stopB: "I stop",
+      level: "Level",
+      chronoOn: "Timer running: your mate taps Stop at the finish.",
+      try: "Try",
+      of: "of",
+      witness: "The mate who confirms",
+      witnessPh: "Their first name",
+      validate: "Confirm and level up my card",
+      keep: "Keep as a try",
+      again: "Try again",
+      needWitness: "Write the first name of the mate who saw the test.",
+      tooFast: "That time isn\u2019t believable: the timer was probably stopped too early. Try again.",
+      newStat: "Your stat",
+      better: "New record!",
+      notBetter: "Not better than your record, your stat stays the same.",
+      TESTS: {
+        VIT: ["20 m sprint", "Timed by a mate", "Two cones 20 m apart. Your mate starts the timer when you go and stops it when you pass the 2nd cone."],
+        TIR: ["Shots on target", "Counted by a mate", "Stand 16 m from goal. 10 shots. Your mate marks each shot on target."],
+        AGI: ["5-10-5 shuttle", "Timed by a mate", "Three cones 5 m apart. Your mate starts the timer and stops it when you\u2019re back in the middle."],
+        TEC: ["Keepy-uppies", "Counted by a mate", "Your mate taps +1 for each touch. It ends when the ball hits the ground."],
+        PAS: ["Passes on target", "Counted by a mate", "Two cones 1 m apart, 15 m away. 10 passes. Your mate marks the ones that go between the cones."],
+        END: ["Beep test", "Beeps played by the app", "Two lines 20 m apart. The levels get faster. Stop when you can\u2019t keep up."]
+      },
+      circleT: "Circle",
+      circleSub: "A circle is your group of friends, like a WhatsApp group for football: you chat, pick the pitch and time of the match, make the teams and the tactics.",
+      newCircle: "Create a circle",
+      cName: "Your group\u2019s name",
+      cNameHelp: "Make up a name for your group of friends.",
+      cNamePh: "The Lions",
+      cFriends: "Your friends\u2019 first names",
+      cFriendsHelp: "The friends you play football with. Put a comma between each name.",
+      cFriendsPh: "Yanis, Sami, Adam",
+      needCName: "Give the circle a name.",
+      needFriend: "Add at least one mate.",
+      members: "members",
+      invite: "Invite",
+      invitePh: "Mate\u2019s first name",
+      sChat: "Chat",
+      sMatch: "Match",
+      sTactic: "Tactics",
+      sGoals: "Goals",
+      salons: { gen: "# general", match: "# match" },
+      write: "Write in",
+      sendB: "Send",
+      quick: ["Well played!", "I\u2019m free", "When are we playing?"],
+      noMsg: "No messages yet. Start the chat!",
+      privacy: "No private messages. Parents can read the chat.",
+      propT: "Where and when? You decide",
+      propose: "+ Suggest a pitch and a time",
+      pitch: "The pitch",
+      when: "Day and time",
+      proposeB: "Suggest and vote for it",
+      needPitch: "Pick a pitch.",
+      needWhen: "Pick a day and time in the future.",
+      already: "That one is already suggested: vote for it.",
+      by: "Suggested by",
+      you: "you",
+      vote: "vote",
+      votes: "votes",
+      leading: "Leading",
+      noProp: "No suggestion yet. Suggest the first pitch and time!",
+      propNote: "The most voted suggestion wins. Whoever suggested it books the free 1-hour slot.",
+      teamsT: "Pick your team",
+      bleus: "Blues",
+      blancs: "Whites",
+      join: "Join",
+      leave: "Leave",
+      full: "Full",
+      free: "Free spot",
+      addFriend: "Place a mate",
+      tacT: "Tactics:",
+      tacPick: "Pick a formation, then drag the players",
+      tacSave: "Save the tactics",
+      tacSaved: "Tactics saved",
+      tacJoin: "First pick your team in the Match tab.",
+      attack: "Attack",
+      FORM: { losange: "Diamond 1-2-1", carre: "Square 2-2", pyramide: "Pyramid 2-1-1", attaque: "Attack 1-1-2" },
+      goalsT: "My goals",
+      goalsSub: "Add the video of your goal. Your circle sees it in its goals.",
+      addGoal: "Add my goal",
+      video: "Your goal video",
+      pickVideo: "Choose a video",
+      videoHelp: "MP4, MOV or WebM, 50 MB max",
+      vs: "The match",
+      vsPh: "vs FC Les Pins",
+      minute: "Minute",
+      tech: "How?",
+      assist: "The assist",
+      noAssist: "Nobody",
+      shareIn: "Share in the circle",
+      publish: "Add my goal",
+      needVideo: "Choose your goal video.",
+      tooBig: "The video is over 50 MB.",
+      TECH: { pd: "Right foot", pg: "Left foot", tete: "Header", cf: "Free kick" },
+      min: "\u2032",
+      noGoal: "No goals yet. The first one is coming!",
+      videoGone: "Video not kept on this device",
+      del: "Delete",
+      goalAdded: "Goal added! Your circle can see it.",
+      noCircleGoal: "No goals in this circle yet.",
+      playT: "Play",
+      playSub: "The free kick: your real SHO and TEC stats play. Swipe from the ball.",
+      best: "Your best score",
+      pts: "points",
+      saved: "Saved",
+      reset: "Erase everything and start over",
+      resetQ: "Erase everything? Your card, circles and goals will be gone.",
+      resetYes: "Yes, erase everything",
+      cancel: "Cancel",
+      demo: "Demo: everything stays in this browser.",
+      friendSays: ["Yes!", "I\u2019m up for it \u{1F525}", "Fine by me", "See you at the pitch", "So good!"],
+      matchMsg: (p, w) => "I suggest ".concat(p, ", ").concat(w, "."),
+      statusUp: (k, a, b) => "".concat(k, ": ").concat(a, " \u2192 ").concat(b)
+    }
+  };
+  const PITCHES = [["Al Barsha Pond Park", "Al Barsha"], ["Al Safa Park 2", "Al Safa"], ["Al Quoz Park", "Al Quoz"], ["Mirdif Park", "Mirdif"], ["Al Twar Pond Park", "Al Twar"], ["Al Nahda Pond Park", "Al Nahda"], ["Al Mizhar First Park", "Al Mizhar"], ["Al Warqa Third Park 1", "Al Warqa"]];
+  const KEYS = ["VIT", "TIR", "AGI", "TEC", "PAS", "END"];
+  const TESTS = {
+    VIT: { mode: "chrono", big: (v) => fmt(v, 2) + " s", stat: (v) => 80 + (3.41 - v) * 45, better: (a, b) => a < b, min: 2.6 },
+    TIR: { mode: "tally", big: (v) => v + "/10", stat: (v) => 48 + v * 4, better: (a, b) => a > b },
+    AGI: { mode: "chrono", big: (v) => fmt(v, 2) + " s", stat: (v) => 72 + (5.9 - v) * 30, better: (a, b) => a < b, min: 4.2 },
+    TEC: { mode: "count", big: (v) => String(v), stat: (v) => 60 + v * 0.7, better: (a, b) => a > b },
+    PAS: { mode: "tally", big: (v) => v + "/10", stat: (v) => 49 + v * 3, better: (a, b) => a > b },
+    END: { mode: "beep", big: (v) => "Palier " + v, stat: (v) => 42 + v * 4, better: (a, b) => a > b }
+  };
+  const FORMS = { losange: [[50, 88], [50, 68], [22, 50], [78, 50], [50, 28]], carre: [[50, 88], [28, 66], [72, 66], [28, 36], [72, 36]], pyramide: [[50, 88], [30, 68], [70, 68], [50, 46], [50, 26]], attaque: [[50, 88], [50, 66], [50, 46], [30, 26], [70, 26]] };
+  const KEY = "mcf-demo-v1";
+  const fresh = () => ({ lang: null, tab: "card", profile: null, stats: Object.fromEntries(KEYS.map((k) => [k, 60])), rec: {}, circles: [], cur: null, sub: "chat", salon: "gen", goals: [], best: 0, role: "player", plan: "free", billing: "m", settings: { approveVideos: true, openMatches: true }, hist: [], coachReqs: [], reviews: [] });
+  let S = fresh();
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY));
+    if (d && typeof d === "object") S = Object.assign(fresh(), d);
+  } catch (e) {
+  }
+  if (!S.lang) S.lang = (navigator.language || "fr").slice(0, 2) === "en" ? "en" : "fr";
+  const save = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(S));
+    } catch (e) {
+    }
+  };
+  const t = () => TX[S.lang];
+  const esc = (v) => String(v != null ? v : "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const fmt = (n, d) => S.lang === "fr" ? n.toFixed(d).replace(".", ",") : n.toFixed(d);
+  const uid = () => Math.random().toString(36).slice(2, 9);
+  const me = () => S.profile ? S.profile.first : "";
+  const ini = (n) => esc(String(n).trim().slice(0, 2).toUpperCase());
+  const ovr = () => Math.round(KEYS.reduce((a, k) => a + S.stats[k], 0) / KEYS.length);
+  const circle = () => S.circles.find((c) => c.id === S.cur) || S.circles[0] || null;
+  const hhmm = (d) => new Date(d).toLocaleTimeString(S.lang, { hour: "2-digit", minute: "2-digit" });
+  const whenTxt = (iso) => {
+    const d = new Date(iso);
+    return d.toLocaleDateString(S.lang, { weekday: "long", day: "numeric", month: "numeric" }) + (S.lang === "fr" ? " \xE0 " : " at ") + d.toLocaleTimeString(S.lang, { hour: "2-digit", minute: "2-digit" });
+  };
+  const urls = {};
+  let dbp = null;
+  async function putVideo(id, blob) {
+    urls[id] = URL.createObjectURL(blob);
+    try {
+      const d = await db2();
+      await new Promise((res, rej) => {
+        const tx = d.transaction("v", "readwrite");
+        tx.objectStore("v").put(blob, id);
+        tx.oncomplete = res;
+        tx.onerror = () => rej(tx.error);
+      });
+    } catch (e) {
+    }
+  }
+  async function loadVideos() {
+    try {
+      const d = await db2();
+      await Promise.all(S.goals.filter((g) => !urls[g.id]).map((g) => new Promise((res) => {
+        const r = d.transaction("v").objectStore("v").get(g.id);
+        r.onsuccess = () => {
+          if (r.result) urls[g.id] = URL.createObjectURL(r.result);
+          res();
+        };
+        r.onerror = res;
+      })));
+    } catch (e) {
+    }
+    render2();
+  }
+  async function delVideo(id) {
+    try {
+      const d = await db2();
+      d.transaction("v", "readwrite").objectStore("v").delete(id);
+    } catch (e) {
+    }
+  }
+  const app = document.getElementById("app");
+  let sheetHTML = "", toastT = null, form = {}, errs = {};
+  const ICONS = [
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 20c0-2 1-4 3-4s3 2 3 4"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/></svg>'
+  ];
+  const TABS = ["card", "tests", "circle", "goals", "play"];
+  const PICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="7" r="3"/><circle cx="16.5" cy="9.5" r="2"/><path d="M2.5 20c0-3.3 2.5-6 5.5-6s5.5 2.7 5.5 6M14 20c0-2.2 1.1-4.5 3-4.5s3 2.3 3 4.5"/><path d="M8 7v0"/></svg>';
+  let RUN = null;
+  const $ = (id) => document.getElementById(id);
+  Object.assign(TX.fr, {
+    roles: { player: "Joueur", parent: "Parent", coach: "Coach" },
+    parentCta: "Espace parent",
+    parentCtaSub: "Le parent voit la carte, valide les vid\xE9os et choisit la formule payante.",
+    seePlans: "Voir les formules (Gratuit, 5 \u20AC, 8 \u20AC)",
+    pT: "Espace parent",
+    pSub: "Tu vois la carte de ton enfant, tu valides ce qu\u2019il partage et tu choisis la formule.",
+    pNoChild: "Ton enfant n\u2019a pas encore cr\xE9\xE9 sa carte.",
+    pGoChild: "Cr\xE9er sa carte (c\xF4t\xE9 joueur)",
+    pProg: "Sa progression",
+    pStart: "au d\xE9but",
+    pNow: "aujourd\u2019hui",
+    pRecs: "Ses records",
+    pGoals: "buts",
+    pTests: "tests valid\xE9s",
+    pValid: "\xC0 valider",
+    pNothing: "Rien \xE0 valider. Tout est \xE0 jour.",
+    pShare: "Partager",
+    pRefuse: "Refuser",
+    pWaitGoal: "veut partager ce but dans",
+    pSettings: "Ce que tu autorises",
+    setVideos: "Je valide ses vid\xE9os avant qu\u2019elles soient partag\xE9es",
+    setOpen: "Il peut rejoindre des matchs avec d\u2019autres joueurs",
+    pCircles: "Ses cercles",
+    pRead: "Lire la discussion",
+    pReadOnly: "Tu lis sans \xE9crire : pas de messages priv\xE9s entre enfants.",
+    pNoCircle: "Pas encore de cercle.",
+    pCoach: "Le coach",
+    pCoachSub: "Envoie un lien au coach : il note le match sans cr\xE9er de compte.",
+    pVs: "Le match \xE0 noter",
+    pVsPh: "vs FC Les Pins \xB7 2-1",
+    pCreateLink: "Cr\xE9er le lien pour le coach",
+    pNeedVs: "\xC9cris le match \xE0 noter.",
+    pLinkReady: "Lien pr\xEAt. Envoie-le au coach :",
+    pOpenCoach: "Ouvrir la page du coach",
+    pWaiting: "En attente de la note",
+    pPlans: "La formule",
+    plan: "Formule actuelle",
+    monthly: "Par mois",
+    yearly: "Par an",
+    choose: "Choisir",
+    current: "Ta formule",
+    planOn: "Formule activ\xE9e (d\xE9mo, aucun paiement)",
+    payNote: "D\xE9mo : aucun paiement n\u2019est demand\xE9 ici. Dans la vraie appli, le paiement passe par l\u2019App Store ou Google Play.",
+    PLANS: [
+      { id: "free", n: "Gratuit", s: "Pour commencer", m: "0 \u20AC", y: "0 \u20AC", f: ["La carte et tous les tests", "Vid\xE9os de but", "1 cercle de potes", "3 notes du coach par mois"] },
+      { id: "pass", n: "Pass Famille", s: "Le plus choisi", m: "5 \u20AC / mois", y: "50 \u20AC / an", f: ["Tout le gratuit", "Cercles illimit\xE9s", "Notes du coach illimit\xE9es", "Bilan de progr\xE8s chaque mois", "Jusqu\u2019\xE0 2 enfants"] },
+      { id: "plus", n: "Pass Famille+", s: "Grandes familles", m: "8 \u20AC / mois", y: "80 \u20AC / an", f: ["Tout le Pass Famille", "Jusqu\u2019\xE0 4 enfants", "R\xE9sum\xE9 de saison en vid\xE9o"] }
+    ],
+    limitCircle: "Avec la formule Gratuite, on a 1 cercle. Demande \xE0 ton parent le Pass Famille pour en cr\xE9er d\u2019autres.",
+    askParent: "Montrer \xE0 mon parent",
+    limitCoach: "Formule Gratuite : 3 notes du coach par mois. Passe au Pass Famille pour en avoir plus.",
+    waitParent: "En attente de ton parent",
+    refused: "Refus\xE9 par ton parent",
+    cT: "Noter le match",
+    cWho: "Cette page est pour ton coach (ton entra\xEEneur), pas pour toi. Ton parent lui envoie le lien, et le coach donne une note \xE0 ton match. Si tu es le joueur, appuie sur \xAB Joueur \xBB en haut.",
+    cFrom: "Lien re\xE7u des parents \xB7 sans compte",
+    cNone: "Aucun lien pour l\u2019instant. Les parents cr\xE9ent le lien dans leur espace.",
+    cGoParent: "Aller \xE0 l\u2019espace parent",
+    cNote: "La note du match",
+    cCrit: "Les 4 crit\xE8res",
+    CRIT: ["Technique", "Placement", "Engagement", "Esprit d\u2019\xE9quipe"],
+    cTips: "Un conseil",
+    TIPS: ["Bon pressing", "Joue vers l\u2019avant", "Travaille ton pied faible", "Parle \xE0 tes co\xE9quipiers"],
+    cComment: "Un mot pour le joueur",
+    cCommentPh: "Bravo pour ton match\u2026",
+    cName: "Le nom du coach",
+    cNamePh: "Coach Karim",
+    cSend: "Envoyer au joueur et \xE0 ses parents",
+    cNeedName: "\xC9cris ton nom.",
+    cSent: "Note envoy\xE9e ! Le joueur et ses parents la voient.",
+    cOf: "sur 5",
+    revT: "Notes du coach",
+    revNone: "Pas encore de note du coach.",
+    revAsk: "Ton parent peut cr\xE9er un lien pour que ton coach note ton match.",
+    by2: "par"
   });
-}
-function dirtyTactic() { const b = $('tsave'); if (b) { b.disabled = false; b.textContent = t().tacSave; } }
-
-/* --- amis qui répondent (démo) --- */
-function friendReply(c, salon) {
-  if (!c.members.length) return;
-  setTimeout(() => { const T = t(), who = c.members[Math.floor(Math.random() * c.members.length)]; c.msgs[salon].push({ by: who, text: T.friendSays[Math.floor(Math.random() * T.friendSays.length)], at: Date.now() }); save(); if (S.tab === 'circle' && S.sub === 'chat') render(); }, 1400 + Math.random() * 1200);
-}
-
-/* ---------- Actions ---------- */
-app.addEventListener('click', e => {
-  const b = e.target.closest('[data-a]'); if (!b || b.tagName === 'SELECT') return;
-  const a = b.dataset.a, v = b.dataset.v, T = t(), c = circle();
-  if (a === 'lang') { S.lang = v; save(); app.innerHTML = ''; render(); }
-  else if (a === 'tab') go(v);
-  else if (a === 'pf') { form.profile[b.dataset.k] = v; render(); }
-  else if (a === 'editProfile') { S.editing = true; form.profile = null; errs = {}; render(); scrollTo(0, 0); }
-  else if (a === 'cancelEdit') { S.editing = false; form.profile = null; render(); }
-  else if (a === 'askReset') sheet(`<h1>${T.resetQ}</h1><div style="height:12px"></div><button class="btn" data-a="doReset" style="background:var(--ref)">${T.resetYes}</button><div style="height:8px"></div><button class="btn alt" data-a="closeSheet">${T.cancel}</button>`);
-  else if (a === 'doReset') { const l = S.lang; S.goals.forEach(g => delVideo(g.id)); S = fresh(); S.lang = l; form = {}; save(); sheetHTML = ''; render(); }
-  else if (a === 'closeSheet') { closeSheet(); }
-  else if (a === 'test') openTest(b.dataset.k);
-  else if (a === 'tGo') tGo();
-  else if (a === 'tStop') { const s = (performance.now() - RUN.t0) / 1000; tResult(Math.round(s * 100) / 100); }
-  else if (a === 'tPlus') { RUN.v++; $('tv').textContent = RUN.v; }
-  else if (a === 'tMinus') { RUN.v = Math.max(0, RUN.v - 1); $('tv').textContent = RUN.v; }
-  else if (a === 'tEnd') tResult(RUN.v);
-  else if (a === 'tYes') tTally(true);
-  else if (a === 'tNo') tTally(false);
-  else if (a === 'newCircle') { if (S.plan === 'free' && S.circles.length >= 1) { sheet(`<h1>${T.PLANS[1].n}</h1><p>${T.limitCircle}</p><button class="btn" data-a="showParentPlans">${T.askParent}</button><div style="height:8px"></div><button class="btn alt" data-a="closeSheet">${T.cancel}</button>`); return; } S.newCircle = true; errs = {}; render(); }
-  else if (a === 'showParentPlans') { closeSheet(); S.role = 'parent'; save(); render(); const pl = $('plans'); if (pl) pl.scrollIntoView(); }
-  else if (a === 'role') { S.role = v; errs = {}; form.coach = null; save(); app.innerHTML = ''; render(); scrollTo(0, 0); }
-  else if (a === 'approveGoal' || a === 'refuseGoal') { const g = S.goals.find(x => x.id === v); g.status = a === 'approveGoal' ? 'ok' : 'no'; const cc = S.circles.find(x => x.id === g.circle); if (g.status === 'ok' && cc) cc.msgs.gen.push({ by: me(), text: (S.lang === 'fr' ? '⚽ J’ai ajouté mon but : ' : '⚽ I added my goal: ') + T.TECH[g.tech] + ', ' + g.min + T.min, at: Date.now() }); save(); render(); toast(g.status === 'ok' ? T.pShare + ' ✓' : T.pRefuse); }
-  else if (a === 'goPlans') { const pl = $('plans'); if (pl) pl.scrollIntoView({ behavior: 'smooth' }); }
-  else if (a === 'billing') { S.billing = v; save(); render(); }
-  else if (a === 'pickPlan') { S.plan = v; save(); render(); toast(T.planOn); }
-  else if (a === 'openCoach') { S.role = 'coach'; form.coach = null; save(); app.innerHTML = ''; render(); scrollTo(0, 0); }
-  else if (a === 'star') { keepCoachInputs(); form.coach.crit[+b.dataset.i] = +v; render(); }
-  else if (a === 'tip') { keepCoachInputs(); const i = +v, l = form.coach.tips; form.coach.tips = l.includes(i) ? l.filter(x => x !== i) : [...l, i]; render(); }
-  else if (a === 'cancelCircle') { S.newCircle = false; errs = {}; render(); }
-  else if (a === 'pickCircle') { S.cur = v; save(); render(); }
-  else if (a === 'sub') { S.sub = v; errs = {}; save(); render(); }
-  else if (a === 'salon') { S.salon = v; save(); render(); }
-  else if (a === 'quick') { c.msgs[S.salon].push({ by: me(), text: v, at: Date.now() }); save(); render(); friendReply(c, S.salon); }
-  else if (a === 'pickPitch') { const w = $('pw'); if (w) form.when = w.value; form.pitch = v; render(); }
-  else if (a === 'voteProp') { c.match.props.forEach(p => { p.votes = p.votes.filter(x => x !== me()); }); c.match.props.find(p => p.id === v).votes.push(me()); save(); render(); }
-  else if (a === 'joinTeam') { c.match.teams.bleus = c.match.teams.bleus.filter(x => x !== me()); c.match.teams.blancs = c.match.teams.blancs.filter(x => x !== me()); c.match.teams[v].push(me()); save(); render(); toast(T.saved + ' · ' + T[v]); }
-  else if (a === 'leaveTeam') { c.match.teams.bleus = c.match.teams.bleus.filter(x => x !== me()); c.match.teams.blancs = c.match.teams.blancs.filter(x => x !== me()); save(); render(); }
-  else if (a === 'form') { const pitch = $('pitch'); pitch.querySelectorAll('.tok').forEach((tok, i) => { const p = FORMS[v][i % 5]; tok.style.left = p[0] + '%'; tok.style.top = p[1] + '%'; }); dirtyTactic(); }
-  else if (a === 'saveTactic') { const pitch = $('pitch'), tm = pitch.dataset.team; c.match.pos[tm] = {}; pitch.querySelectorAll('.tok').forEach(tok => { c.match.pos[tm][tok.dataset.n] = [Math.round(parseFloat(tok.style.left)), Math.round(parseFloat(tok.style.top))]; }); save(); b.disabled = true; b.textContent = T.tacSaved + ' ✓'; toast(T.tacSaved); }
-  else if (a === 'gf') { form.goal[b.dataset.k] = v; if (b.dataset.k === 'circle') form.goal.assist = ''; keepGoalInputs(); render(); }
-  else if (a === 'delGoal') { S.goals = S.goals.filter(g => g.id !== v); delVideo(v); save(); render(); }
-});
-function keepGoalInputs() { const vs = $('gvs'), mn = $('gmin'); if (vs) form.goal.vs = vs.value; if (mn) form.goal.min = mn.value; }
-app.addEventListener('change', e => {
-  const el = e.target, c = circle();
-  if (el.dataset.a === 'setting') { S.settings[el.dataset.v] = el.checked; save(); toast(t().saved + ' ✓'); return; }
-  if (el.dataset.a === 'placeFriend' && el.value) { const tm = el.dataset.v; if (c.match.teams[tm].length < 5) c.match.teams[tm].push(el.value); save(); render(); }
-  if (el.id === 'gv') {
-    const f = el.files[0], T = t(); errs = {};
-    if (!f) return;
-    if (f.size > 50 * 1024 * 1024) { errs.video = T.tooBig; keepGoalInputs(); render(); return; }
-    if (form.videoURL) URL.revokeObjectURL(form.videoURL);
-    form.video = f; form.videoURL = URL.createObjectURL(f); keepGoalInputs(); render();
-  }
-});
-app.addEventListener('input', e => {
-  const el = e.target;
-  if (el.id === 'note' && form.coach) { form.coach.note = +el.value; $('nv').textContent = nfmt(form.coach.note); return; }
-  if (el.name && errs[el.name] && el.value.trim()) { delete errs[el.name]; const er = el.nextElementSibling; if (er && er.classList.contains('err')) er.remove(); }
-  if (el.dataset.live !== undefined && form.profile) { form.profile[el.name] = el.value; const pv = $('pv'); if (pv) pv.innerHTML = cardHTML(Object.assign({}, form.profile, { first: form.profile.first || '…' }), S.stats); }
-});
-app.addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = e.target, k = f.dataset.f, T = t(), c = circle(), fd = new FormData(f);
-  if (k === 'profile') {
-    const p = form.profile; errs = {};
-    p.first = p.first.trim(); p.club = p.club.trim(); p.nick = p.nick.trim();
-    if (!p.first) errs.first = 1; if (!p.club) errs.club = 1;
-    if (errs.first || errs.club) return render();
-    const wasNew = !S.profile;
-    if (S.profile && S.profile.first !== p.first) S.circles.forEach(cc => { ['bleus', 'blancs'].forEach(tm => { cc.match.teams[tm] = cc.match.teams[tm].map(x => x === S.profile.first ? p.first : x); }); cc.match.props.forEach(pp => { pp.votes = pp.votes.map(x => x === S.profile.first ? p.first : x); if (pp.by === S.profile.first) pp.by = p.first; }); Object.values(cc.msgs).forEach(l => l.forEach(m => { if (m.by === S.profile.first) m.by = p.first; })); });
-    S.profile = Object.assign({}, p); S.editing = false; form.profile = null; S.tab = wasNew ? 'circle' : 'card'; save(); render(); scrollTo(0, 0); toast(T.saved + ' ✓');
-  } else if (k === 'circle') {
-    const name = String(fd.get('name') || '').trim(), fr = String(fd.get('friends') || '').split(/[,;\n]/).map(x => x.trim()).filter(Boolean).filter((x, i, l) => l.indexOf(x) === i && x !== me()).slice(0, 20);
-    errs = {}; if (!name) errs.cname = 1; if (!fr.length) errs.cfriend = 1; if (errs.cname || errs.cfriend) return render();
-    const cc = { id: uid(), name, members: fr, msgs: { gen: [], match: [] }, match: { props: [], teams: { bleus: [], blancs: [] }, pos: {} } };
-    cc.msgs.gen.push({ by: fr[0], text: S.lang === 'fr' ? `Bienvenue dans « ${name} » !` : `Welcome to “${name}”!`, at: Date.now() });
-    S.circles.push(cc); S.cur = cc.id; S.newCircle = false; S.sub = 'chat'; S.salon = 'gen'; save(); render();
-  } else if (k === 'invite') {
-    const n = String(fd.get('n') || '').trim(); if (!n || c.members.includes(n) || n === me()) return;
-    c.members.push(n); c.msgs.gen.push({ by: n, text: S.lang === 'fr' ? 'Salut tout le monde 👋' : 'Hi everyone 👋', at: Date.now() }); save(); render();
-  } else if (k === 'msg') {
-    const m = String(fd.get('m') || '').trim(); if (!m) return;
-    c.msgs[S.salon].push({ by: me(), text: m.slice(0, 140), at: Date.now() }); save(); render(); const i = $('mt'); if (i) i.focus(); friendReply(c, S.salon);
-  } else if (k === 'prop') {
-    const when = String(fd.get('when') || ''); form.when = when; errs = {};
-    if (!form.pitch) errs.pitch = 1;
-    if (!when || new Date(when) <= new Date()) errs.when = 1;
-    if (!errs.pitch && !errs.when && c.match.props.some(p => p.pitch === form.pitch && p.when === when)) errs.dup = 1;
-    if (errs.pitch || errs.when || errs.dup) return render();
-    c.match.props.forEach(p => { p.votes = p.votes.filter(x => x !== me()); });
-    c.match.props.push({ id: uid(), pitch: form.pitch, when, by: me(), votes: [me()] });
-    c.msgs.match.push({ by: me(), text: T.matchMsg(form.pitch, whenTxt(when)), at: Date.now() });
-    form.pitch = null; form.when = ''; form.propOpen = false; save(); render(); friendReply(c, 'match');
-  } else if (k === 'coachReq') {
-    const vs = String(fd.get('vs') || '').trim(); errs = {};
-    if (!vs) { errs.cvs = T.pNeedVs; return render(); }
-    const month = S.reviews.filter(r => Date.now() - r.at < 30 * 864e5).length + S.coachReqs.filter(r => !r.done).length;
-    if (S.plan === 'free' && month >= 3) { errs.cvs = T.limitCoach; return render(); }
-    S.coachReqs.push({ id: uid(), vs, code: (me() || 'joueur').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '') + '-' + Math.floor(1000 + Math.random() * 9000), at: Date.now() }); save(); render();
-  } else if (k === 'coach') {
-    keepCoachInputs(); errs = {}; const f2 = form.coach;
-    if (!f2.name.trim()) { errs.cname2 = 1; return render(); }
-    const r = S.coachReqs.find(x => !x.done); r.done = true;
-    S.reviews.unshift({ id: uid(), vs: r.vs, note: f2.note, crit: f2.crit, tips: f2.tips, comment: f2.comment.trim(), coach: f2.name.trim(), at: Date.now() });
-    form.coach = null; save(); render(); scrollTo(0, 0); toast(T.cSent);
-  } else if (k === 'witness') {
-    const w = String(fd.get('w') || '').trim(); if (!w) { $('werr').hidden = false; $('wit').focus(); return; }
-    validateTest(w);
-  } else if (k === 'goal') {
-    keepGoalInputs(); errs = {};
-    if (!form.video) { errs.video = T.needVideo; return render(); }
-    const g = { id: uid(), circle: form.goal.circle || null, vs: form.goal.vs.trim(), min: String(parseInt(form.goal.min, 10) || 1), tech: form.goal.tech, assist: form.goal.assist, at: Date.now() };
-    await putVideo(g.id, form.video);
-    g.status = g.circle && S.settings.approveVideos ? 'wait' : 'ok';
-    S.goals.unshift(g);
-    const cc = S.circles.find(x => x.id === g.circle);
-    if (cc && g.status === 'ok') cc.msgs.gen.push({ by: me(), text: (S.lang === 'fr' ? '⚽ J’ai ajouté mon but : ' : '⚽ I added my goal: ') + T.TECH[g.tech] + ', ' + g.min + T.min, at: Date.now() });
-    if (form.videoURL) URL.revokeObjectURL(form.videoURL);
-    form.video = null; form.videoURL = null; form.goal = null; save(); render(); toast(g.status === 'wait' ? T.waitParent : T.goalAdded);
-  }
-});
-app.addEventListener('toggle', e => { if (e.target.id === 'propbox') form.propOpen = e.target.open; }, true);
-addEventListener('message', e => { const d = e.data; if (d && d.mcf === 'score' && typeof d.pts === 'number') { if (d.pts > S.best) { S.best = d.pts; save(); } } });
-addEventListener('keydown', e => { if (e.key === 'Escape' && sheetHTML) closeSheet(); });
-
-render();
-loadVideos();
+  Object.assign(TX.en, {
+    roles: { player: "Player", parent: "Parent", coach: "Coach" },
+    parentCta: "Parent area",
+    parentCtaSub: "The parent sees the card, approves videos and picks the paid plan.",
+    seePlans: "See the plans (Free, \u20AC5, \u20AC8)",
+    pT: "Parent area",
+    pSub: "See your child\u2019s card, approve what they share and choose the plan.",
+    pNoChild: "Your child hasn\u2019t created their card yet.",
+    pGoChild: "Create their card (player side)",
+    pProg: "Their progress",
+    pStart: "at the start",
+    pNow: "today",
+    pRecs: "Their records",
+    pGoals: "goals",
+    pTests: "confirmed tests",
+    pValid: "To approve",
+    pNothing: "Nothing to approve. All up to date.",
+    pShare: "Share",
+    pRefuse: "Refuse",
+    pWaitGoal: "wants to share this goal in",
+    pSettings: "What you allow",
+    setVideos: "I approve their videos before they\u2019re shared",
+    setOpen: "They can join matches with other players",
+    pCircles: "Their circles",
+    pRead: "Read the chat",
+    pReadOnly: "You read without writing: no private messages between children.",
+    pNoCircle: "No circle yet.",
+    pCoach: "The coach",
+    pCoachSub: "Send the coach a link: they rate the match without creating an account.",
+    pVs: "The match to rate",
+    pVsPh: "vs FC Les Pins \xB7 2-1",
+    pCreateLink: "Create the coach link",
+    pNeedVs: "Write the match to rate.",
+    pLinkReady: "Link ready. Send it to the coach:",
+    pOpenCoach: "Open the coach page",
+    pWaiting: "Waiting for the rating",
+    pPlans: "The plan",
+    plan: "Current plan",
+    monthly: "Monthly",
+    yearly: "Yearly",
+    choose: "Choose",
+    current: "Your plan",
+    planOn: "Plan activated (demo, no payment)",
+    payNote: "Demo: no payment is asked here. In the real app, payment goes through the App Store or Google Play.",
+    PLANS: [
+      { id: "free", n: "Free", s: "To get started", m: "\u20AC0", y: "\u20AC0", f: ["The card and all the tests", "Goal videos", "1 circle of mates", "3 coach ratings a month"] },
+      { id: "pass", n: "Family Pass", s: "Most popular", m: "\u20AC5 / month", y: "\u20AC50 / year", f: ["Everything in Free", "Unlimited circles", "Unlimited coach ratings", "Monthly progress report", "Up to 2 children"] },
+      { id: "plus", n: "Family Pass+", s: "Big families", m: "\u20AC8 / month", y: "\u20AC80 / year", f: ["Everything in Family Pass", "Up to 4 children", "Season recap video"] }
+    ],
+    limitCircle: "With the Free plan you get 1 circle. Ask your parent for the Family Pass to create more.",
+    askParent: "Show my parent",
+    limitCoach: "Free plan: 3 coach ratings a month. Get the Family Pass for more.",
+    waitParent: "Waiting for your parent",
+    refused: "Refused by your parent",
+    cT: "Rate the match",
+    cWho: "This page is for your coach (your trainer), not for you. Your parent sends them the link, and the coach rates your match. If you\u2019re the player, tap \u201CPlayer\u201D at the top.",
+    cFrom: "Link from the parents \xB7 no account",
+    cNone: "No link yet. Parents create the link in their area.",
+    cGoParent: "Go to the parent area",
+    cNote: "Match rating",
+    cCrit: "The 4 criteria",
+    CRIT: ["Technique", "Positioning", "Commitment", "Team spirit"],
+    cTips: "A tip",
+    TIPS: ["Good pressing", "Play forward", "Work on your weak foot", "Talk to your teammates"],
+    cComment: "A word for the player",
+    cCommentPh: "Well done on your match\u2026",
+    cName: "The coach\u2019s name",
+    cNamePh: "Coach Karim",
+    cSend: "Send to the player and their parents",
+    cNeedName: "Write your name.",
+    cSent: "Rating sent! The player and their parents can see it.",
+    cOf: "out of 5",
+    revT: "Coach ratings",
+    revNone: "No coach rating yet.",
+    revAsk: "Your parent can create a link so your coach rates your match.",
+    by2: "by"
+  });
+  const nfmt = (n) => S.lang === "fr" ? String(n).replace(".", ",") : String(n);
+  app.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-a]");
+    if (!b || b.tagName === "SELECT") return;
+    const a = b.dataset.a, v = b.dataset.v, T = t(), c = circle();
+    if (a === "lang") {
+      S.lang = v;
+      save();
+      app.innerHTML = "";
+      render2();
+    } else if (a === "tab") go2(v);
+    else if (a === "pf") {
+      form.profile[b.dataset.k] = v;
+      render2();
+    } else if (a === "editProfile") {
+      S.editing = true;
+      form.profile = null;
+      errs = {};
+      render2();
+      scrollTo(0, 0);
+    } else if (a === "cancelEdit") {
+      S.editing = false;
+      form.profile = null;
+      render2();
+    } else if (a === "askReset") sheet2("<h1>".concat(T.resetQ, '</h1><div style="height:12px"></div><button class="btn" data-a="doReset" style="background:var(--ref)">').concat(T.resetYes, '</button><div style="height:8px"></div><button class="btn alt" data-a="closeSheet">').concat(T.cancel, "</button>"));
+    else if (a === "doReset") {
+      const l = S.lang;
+      S.goals.forEach((g) => delVideo(g.id));
+      S = fresh();
+      S.lang = l;
+      form = {};
+      save();
+      sheetHTML = "";
+      render2();
+    } else if (a === "closeSheet") {
+      closeSheet2();
+    } else if (a === "test") openTest2(b.dataset.k);
+    else if (a === "tGo") tGo2();
+    else if (a === "tStop") {
+      const s = (performance.now() - RUN.t0) / 1e3;
+      tResult2(Math.round(s * 100) / 100);
+    } else if (a === "tPlus") {
+      RUN.v++;
+      $("tv").textContent = RUN.v;
+    } else if (a === "tMinus") {
+      RUN.v = Math.max(0, RUN.v - 1);
+      $("tv").textContent = RUN.v;
+    } else if (a === "tEnd") tResult2(RUN.v);
+    else if (a === "tYes") tTally2(true);
+    else if (a === "tNo") tTally2(false);
+    else if (a === "newCircle") {
+      if (S.plan === "free" && S.circles.length >= 1) {
+        sheet2("<h1>".concat(T.PLANS[1].n, "</h1><p>").concat(T.limitCircle, '</p><button class="btn" data-a="showParentPlans">').concat(T.askParent, '</button><div style="height:8px"></div><button class="btn alt" data-a="closeSheet">').concat(T.cancel, "</button>"));
+        return;
+      }
+      S.newCircle = true;
+      errs = {};
+      render2();
+    } else if (a === "showParentPlans") {
+      closeSheet2();
+      S.role = "parent";
+      save();
+      render2();
+      const pl = $("plans");
+      if (pl) pl.scrollIntoView();
+    } else if (a === "role") {
+      S.role = v;
+      errs = {};
+      form.coach = null;
+      save();
+      app.innerHTML = "";
+      render2();
+      scrollTo(0, 0);
+    } else if (a === "approveGoal" || a === "refuseGoal") {
+      const g = S.goals.find((x) => x.id === v);
+      g.status = a === "approveGoal" ? "ok" : "no";
+      const cc = S.circles.find((x) => x.id === g.circle);
+      if (g.status === "ok" && cc) cc.msgs.gen.push({ by: me(), text: (S.lang === "fr" ? "\u26BD J\u2019ai ajout\xE9 mon but : " : "\u26BD I added my goal: ") + T.TECH[g.tech] + ", " + g.min + T.min, at: Date.now() });
+      save();
+      render2();
+      toast2(g.status === "ok" ? T.pShare + " \u2713" : T.pRefuse);
+    } else if (a === "goPlans") {
+      const pl = $("plans");
+      if (pl) pl.scrollIntoView({ behavior: "smooth" });
+    } else if (a === "billing") {
+      S.billing = v;
+      save();
+      render2();
+    } else if (a === "pickPlan") {
+      S.plan = v;
+      save();
+      render2();
+      toast2(T.planOn);
+    } else if (a === "openCoach") {
+      S.role = "coach";
+      form.coach = null;
+      save();
+      app.innerHTML = "";
+      render2();
+      scrollTo(0, 0);
+    } else if (a === "star") {
+      keepCoachInputs2();
+      form.coach.crit[+b.dataset.i] = +v;
+      render2();
+    } else if (a === "tip") {
+      keepCoachInputs2();
+      const i = +v, l = form.coach.tips;
+      form.coach.tips = l.includes(i) ? l.filter((x) => x !== i) : [...l, i];
+      render2();
+    } else if (a === "cancelCircle") {
+      S.newCircle = false;
+      errs = {};
+      render2();
+    } else if (a === "pickCircle") {
+      S.cur = v;
+      save();
+      render2();
+    } else if (a === "sub") {
+      S.sub = v;
+      errs = {};
+      save();
+      render2();
+    } else if (a === "salon") {
+      S.salon = v;
+      save();
+      render2();
+    } else if (a === "quick") {
+      c.msgs[S.salon].push({ by: me(), text: v, at: Date.now() });
+      save();
+      render2();
+      friendReply2(c, S.salon);
+    } else if (a === "pickPitch") {
+      const w = $("pw");
+      if (w) form.when = w.value;
+      form.pitch = v;
+      render2();
+    } else if (a === "voteProp") {
+      c.match.props.forEach((p) => {
+        p.votes = p.votes.filter((x) => x !== me());
+      });
+      c.match.props.find((p) => p.id === v).votes.push(me());
+      save();
+      render2();
+    } else if (a === "joinTeam") {
+      c.match.teams.bleus = c.match.teams.bleus.filter((x) => x !== me());
+      c.match.teams.blancs = c.match.teams.blancs.filter((x) => x !== me());
+      c.match.teams[v].push(me());
+      save();
+      render2();
+      toast2(T.saved + " \xB7 " + T[v]);
+    } else if (a === "leaveTeam") {
+      c.match.teams.bleus = c.match.teams.bleus.filter((x) => x !== me());
+      c.match.teams.blancs = c.match.teams.blancs.filter((x) => x !== me());
+      save();
+      render2();
+    } else if (a === "form") {
+      const pitch = $("pitch");
+      pitch.querySelectorAll(".tok").forEach((tok, i) => {
+        const p = FORMS[v][i % 5];
+        tok.style.left = p[0] + "%";
+        tok.style.top = p[1] + "%";
+      });
+      dirtyTactic2();
+    } else if (a === "saveTactic") {
+      const pitch = $("pitch"), tm = pitch.dataset.team;
+      c.match.pos[tm] = {};
+      pitch.querySelectorAll(".tok").forEach((tok) => {
+        c.match.pos[tm][tok.dataset.n] = [Math.round(parseFloat(tok.style.left)), Math.round(parseFloat(tok.style.top))];
+      });
+      save();
+      b.disabled = true;
+      b.textContent = T.tacSaved + " \u2713";
+      toast2(T.tacSaved);
+    } else if (a === "gf") {
+      form.goal[b.dataset.k] = v;
+      if (b.dataset.k === "circle") form.goal.assist = "";
+      keepGoalInputs2();
+      render2();
+    } else if (a === "delGoal") {
+      S.goals = S.goals.filter((g) => g.id !== v);
+      delVideo(v);
+      save();
+      render2();
+    }
+  });
+  app.addEventListener("change", (e) => {
+    const el = e.target, c = circle();
+    if (el.dataset.a === "setting") {
+      S.settings[el.dataset.v] = el.checked;
+      save();
+      toast2(t().saved + " \u2713");
+      return;
+    }
+    if (el.dataset.a === "placeFriend" && el.value) {
+      const tm = el.dataset.v;
+      if (c.match.teams[tm].length < 5) c.match.teams[tm].push(el.value);
+      save();
+      render2();
+    }
+    if (el.id === "gv") {
+      const f = el.files[0], T = t();
+      errs = {};
+      if (!f) return;
+      if (f.size > 50 * 1024 * 1024) {
+        errs.video = T.tooBig;
+        keepGoalInputs2();
+        render2();
+        return;
+      }
+      if (form.videoURL) URL.revokeObjectURL(form.videoURL);
+      form.video = f;
+      form.videoURL = URL.createObjectURL(f);
+      keepGoalInputs2();
+      render2();
+    }
+  });
+  app.addEventListener("input", (e) => {
+    const el = e.target;
+    if (el.id === "note" && form.coach) {
+      form.coach.note = +el.value;
+      $("nv").textContent = nfmt(form.coach.note);
+      return;
+    }
+    if (el.name && errs[el.name] && el.value.trim()) {
+      delete errs[el.name];
+      const er = el.nextElementSibling;
+      if (er && er.classList.contains("err")) er.remove();
+    }
+    if (el.dataset.live !== void 0 && form.profile) {
+      form.profile[el.name] = el.value;
+      const pv = $("pv");
+      if (pv) pv.innerHTML = cardHTML2(Object.assign({}, form.profile, { first: form.profile.first || "\u2026" }), S.stats);
+    }
+  });
+  app.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = e.target, k = f.dataset.f, T = t(), c = circle(), fd = new FormData(f);
+    if (k === "profile") {
+      const p = form.profile;
+      errs = {};
+      p.first = p.first.trim();
+      p.club = p.club.trim();
+      p.nick = p.nick.trim();
+      if (!p.first) errs.first = 1;
+      if (!p.club) errs.club = 1;
+      if (errs.first || errs.club) return render2();
+      const wasNew = !S.profile;
+      if (S.profile && S.profile.first !== p.first) S.circles.forEach((cc) => {
+        ["bleus", "blancs"].forEach((tm) => {
+          cc.match.teams[tm] = cc.match.teams[tm].map((x) => x === S.profile.first ? p.first : x);
+        });
+        cc.match.props.forEach((pp) => {
+          pp.votes = pp.votes.map((x) => x === S.profile.first ? p.first : x);
+          if (pp.by === S.profile.first) pp.by = p.first;
+        });
+        Object.values(cc.msgs).forEach((l) => l.forEach((m) => {
+          if (m.by === S.profile.first) m.by = p.first;
+        }));
+      });
+      S.profile = Object.assign({}, p);
+      S.editing = false;
+      form.profile = null;
+      S.tab = wasNew ? "circle" : "card";
+      save();
+      render2();
+      scrollTo(0, 0);
+      toast2(T.saved + " \u2713");
+    } else if (k === "circle") {
+      const name = String(fd.get("name") || "").trim(), fr = String(fd.get("friends") || "").split(/[,;\n]/).map((x) => x.trim()).filter(Boolean).filter((x, i, l) => l.indexOf(x) === i && x !== me()).slice(0, 20);
+      errs = {};
+      if (!name) errs.cname = 1;
+      if (!fr.length) errs.cfriend = 1;
+      if (errs.cname || errs.cfriend) return render2();
+      const cc = { id: uid(), name, members: fr, msgs: { gen: [], match: [] }, match: { props: [], teams: { bleus: [], blancs: [] }, pos: {} } };
+      cc.msgs.gen.push({ by: fr[0], text: S.lang === "fr" ? "Bienvenue dans \xAB ".concat(name, " \xBB !") : "Welcome to \u201C".concat(name, "\u201D!"), at: Date.now() });
+      S.circles.push(cc);
+      S.cur = cc.id;
+      S.newCircle = false;
+      S.sub = "chat";
+      S.salon = "gen";
+      save();
+      render2();
+    } else if (k === "invite") {
+      const n = String(fd.get("n") || "").trim();
+      if (!n || c.members.includes(n) || n === me()) return;
+      c.members.push(n);
+      c.msgs.gen.push({ by: n, text: S.lang === "fr" ? "Salut tout le monde \u{1F44B}" : "Hi everyone \u{1F44B}", at: Date.now() });
+      save();
+      render2();
+    } else if (k === "msg") {
+      const m = String(fd.get("m") || "").trim();
+      if (!m) return;
+      c.msgs[S.salon].push({ by: me(), text: m.slice(0, 140), at: Date.now() });
+      save();
+      render2();
+      const i = $("mt");
+      if (i) i.focus();
+      friendReply2(c, S.salon);
+    } else if (k === "prop") {
+      const when = String(fd.get("when") || "");
+      form.when = when;
+      errs = {};
+      if (!form.pitch) errs.pitch = 1;
+      if (!when || new Date(when) <= /* @__PURE__ */ new Date()) errs.when = 1;
+      if (!errs.pitch && !errs.when && c.match.props.some((p) => p.pitch === form.pitch && p.when === when)) errs.dup = 1;
+      if (errs.pitch || errs.when || errs.dup) return render2();
+      c.match.props.forEach((p) => {
+        p.votes = p.votes.filter((x) => x !== me());
+      });
+      c.match.props.push({ id: uid(), pitch: form.pitch, when, by: me(), votes: [me()] });
+      c.msgs.match.push({ by: me(), text: T.matchMsg(form.pitch, whenTxt(when)), at: Date.now() });
+      form.pitch = null;
+      form.when = "";
+      form.propOpen = false;
+      save();
+      render2();
+      friendReply2(c, "match");
+    } else if (k === "coachReq") {
+      const vs = String(fd.get("vs") || "").trim();
+      errs = {};
+      if (!vs) {
+        errs.cvs = T.pNeedVs;
+        return render2();
+      }
+      const month = S.reviews.filter((r) => Date.now() - r.at < 30 * 864e5).length + S.coachReqs.filter((r) => !r.done).length;
+      if (S.plan === "free" && month >= 3) {
+        errs.cvs = T.limitCoach;
+        return render2();
+      }
+      S.coachReqs.push({ id: uid(), vs, code: (me() || "joueur").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "") + "-" + Math.floor(1e3 + Math.random() * 9e3), at: Date.now() });
+      save();
+      render2();
+    } else if (k === "coach") {
+      keepCoachInputs2();
+      errs = {};
+      const f2 = form.coach;
+      if (!f2.name.trim()) {
+        errs.cname2 = 1;
+        return render2();
+      }
+      const r = S.coachReqs.find((x) => !x.done);
+      r.done = true;
+      S.reviews.unshift({ id: uid(), vs: r.vs, note: f2.note, crit: f2.crit, tips: f2.tips, comment: f2.comment.trim(), coach: f2.name.trim(), at: Date.now() });
+      form.coach = null;
+      save();
+      render2();
+      scrollTo(0, 0);
+      toast2(T.cSent);
+    } else if (k === "witness") {
+      const w = String(fd.get("w") || "").trim();
+      if (!w) {
+        $("werr").hidden = false;
+        $("wit").focus();
+        return;
+      }
+      validateTest2(w);
+    } else if (k === "goal") {
+      keepGoalInputs2();
+      errs = {};
+      if (!form.video) {
+        errs.video = T.needVideo;
+        return render2();
+      }
+      const g = { id: uid(), circle: form.goal.circle || null, vs: form.goal.vs.trim(), min: String(parseInt(form.goal.min, 10) || 1), tech: form.goal.tech, assist: form.goal.assist, at: Date.now() };
+      await putVideo(g.id, form.video);
+      g.status = g.circle && S.settings.approveVideos ? "wait" : "ok";
+      S.goals.unshift(g);
+      const cc = S.circles.find((x) => x.id === g.circle);
+      if (cc && g.status === "ok") cc.msgs.gen.push({ by: me(), text: (S.lang === "fr" ? "\u26BD J\u2019ai ajout\xE9 mon but : " : "\u26BD I added my goal: ") + T.TECH[g.tech] + ", " + g.min + T.min, at: Date.now() });
+      if (form.videoURL) URL.revokeObjectURL(form.videoURL);
+      form.video = null;
+      form.videoURL = null;
+      form.goal = null;
+      save();
+      render2();
+      toast2(g.status === "wait" ? T.waitParent : T.goalAdded);
+    }
+  });
+  app.addEventListener("toggle", (e) => {
+    if (e.target.id === "propbox") form.propOpen = e.target.open;
+  }, true);
+  addEventListener("message", (e) => {
+    const d = e.data;
+    if (d && d.mcf === "score" && typeof d.pts === "number") {
+      if (d.pts > S.best) {
+        S.best = d.pts;
+        save();
+      }
+    }
+  });
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && sheetHTML) closeSheet2();
+  });
+  render2();
+  loadVideos();
 }
 </script>
 </body>
